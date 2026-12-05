@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malaebna — Full Project Portal &amp; Live Prototype (Jordan)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap');
+    body { font-family: 'Inter', 'Cairo', system-ui, sans-serif; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .glass { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Portal Switcher (Whole Project: Live App + Phase 1 + Phase 2) -->
+  <div class="bg-emerald-950 text-emerald-100 border-b border-emerald-900">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-1.5 overflow-x-auto">
+        <button type="button" data-portal="app" class="portal-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-600 text-white whitespace-nowrap transition">Live App Prototype</button>
+        <button type="button" data-portal="phase1" class="portal-btn px-3 py-1.5 rounded-lg font-semibold text-emerald-200 hover:bg-emerald-900 whitespace-nowrap transition">Phase 1: UX Research</button>
+        <button type="button" data-portal="phase2" class="portal-btn px-3 py-1.5 rounded-lg font-semibold text-emerald-200 hover:bg-emerald-900 whitespace-nowrap transition">Phase 2: Product &amp; UX Spec</button>
+      </div>
+      <span class="hidden sm:inline text-emerald-300/90 font-medium">Design Thinking &amp; UX Group Project · Jordan</span>
+    </div>
+  </div>
+
+  <!-- Sticky App Header -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 text-white flex items-center justify-center font-extrabold text-xl shadow-md">M</div>
+        <div>
+          <span id="brandTitle" class="block text-lg font-extrabold tracking-tight text-emerald-950">Malaebna</span>
+          <span id="brandSub" class="block text-xs text-slate-500 font-medium">Sports Field Booking &amp; Matchmaking Platform</span>
+        </div>
+      </div>
+
+      <!-- Player Nav (Shown in Live App mode) -->
+      <nav id="playerNav" class="flex items-center gap-1 overflow-x-auto py-1">
+        <button type="button" data-tab="explore" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-bold bg-emerald-900 text-white transition whitespace-nowrap">Explore</button>
+        <button type="button" data-tab="open" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Open Matches <span id="openBadge" class="ml-1 px-1.5 py-0.5 text-xs rounded-full bg-emerald-100 text-emerald-900 font-bold">3</span></button>
+        <button type="button" data-tab="my" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Bookings &amp; Lobby <span id="myBadge" class="ml-1 px-1.5 py-0.5 text-xs rounded-full bg-slate-100 text-slate-700 font-bold">1</span></button>
+        <button type="button" data-tab="profile" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Account</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="authBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">Sign In / OTP</button>
+        <div id="roleSwitcherWrap" class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
+          <button id="rolePlayerBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-900 text-white shadow-sm transition">Player</button>
+          <button id="roleOwnerBtn" type="button" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Venue Staff</button>
+        </div>
+        <button id="langToggleBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">عربي</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1">
+    <!-- ==================== PORTAL 1: LIVE APP PROTOTYPE ==================== -->
+    <div id="portal-app">
+      <!-- TAB 1: EXPLORE PITCHES (S2) -->
+      <section id="view-explore" class="fade-in">
+        <div class="relative overflow-hidden bg-emerald-950">
+          <img src="assets/images/pitch_night.jpg" alt="Floodlit 5-a-side football pitch" class="w-full h-72 sm:h-80 object-cover opacity-55" />
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/60 to-transparent"></div>
+          <div class="absolute inset-0 max-w-6xl mx-auto px-4 flex flex-col justify-end pb-6 sm:pb-8">
+            <div class="max-w-2xl space-y-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-bold">Amman · Irbid · Zarqa · Live Inventory</span>
+              <h2 id="heroHeadline" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">Book a pitch in seconds. Fill your squad in minutes.</h2>
+              <p id="heroDesc" class="text-xs sm:text-sm text-emerald-100/90">Check live evening slots across Jordan, lock for 5 minutes, recruit backup players, and split fees via CliQ or cash.</p>
+            </div>
+
+            <div class="glass rounded-2xl p-3 shadow-xl border border-white/40 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input id="searchInput" type="text" placeholder="Search pitch or area (Khalda, Sweileh, Abdoun)..." class="sm:col-span-5 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+              <select id="areaFilter" class="sm:col-span-3 px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                <option value="all">All Areas (Amman)</option>
+                <option value="Khalda">Khalda</option>
+                <option value="Sweileh">Sweileh</option>
+                <option value="University St.">University St.</option>
+                <option value="Abdoun">Abdoun</option>
+              </select>
+              <div class="sm:col-span-4 flex items-center gap-1.5 overflow-x-auto">
+                <button type="button" data-sport="all" class="sport-chip flex-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-900 text-white whitespace-nowrap">All</button>
+                <button type="button" data-sport="Football" class="sport-chip flex-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Football</button>
+                <button type="button" data-sport="Padel" class="sport-chip flex-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Padel</button>
+                <button type="button" data-sport="Basketball" class="sport-chip flex-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Hoops</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 py-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 overflow-x-auto">
+              <span id="venuesHeading" class="text-lg font-extrabold text-slate-900 mr-2">Live Availability:</span>
+              <div id="exploreDateStrip" class="flex gap-1.5"></div>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-semibold text-slate-500">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Open</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Waitlist</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span> Booked</span>
+            </div>
+          </div>
+          <div id="venuesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: OPEN MATCHES FEED (S6) -->
+      <section id="view-open" class="hidden fade-in max-w-6xl mx-auto px-4 py-7 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Open Matches Near You</h2>
+            <p class="text-sm text-slate-500">Need a game tonight? Claim an open spot in seconds with CliQ or cash-on-arrival.</p>
+          </div>
+          <select id="skillFilter" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+            <option value="all">All Skill Tiers</option>
+            <option value="Casual">Casual</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Competitive">Competitive</option>
+          </select>
+        </div>
+        <div id="openMatchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- TAB 3: BOOKINGS & MATCH LOBBY (S7/S8) -->
+      <section id="view-my" class="hidden fade-in max-w-6xl mx-auto px-4 py-7 space-y-6">
+        <div id="myMatchesContainer"></div>
+      </section>
+
+      <!-- TAB 4: PROFILE & CLIQ (S8) -->
+      <section id="view-profile" class="hidden fade-in max-w-6xl mx-auto px-4 py-7">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm max-w-xl space-y-5">
+          <div class="flex items-center gap-4">
+            <div id="profileAvatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-800 to-teal-700 text-white flex items-center justify-center font-extrabold text-2xl shadow-sm">AJ</div>
+            <div>
+              <h2 id="profileDisplayName" class="text-xl font-extrabold text-slate-900">Adel Jaara</h2>
+              <p id="profileDisplayPhone" class="text-sm text-slate-500">+962 79 000 0000 · Amman, Jordan</p>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">Reliability Score: 98%</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">Full Name</label>
+              <input id="profileNameInput" type="text" value="Adel Jaara" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">CliQ Alias (Cost-Splitting)</label>
+              <input id="cliqAliasInput" type="text" value="ADEL962" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">Phone Number</label>
+              <input id="profilePhoneInput" type="text" value="+962 79 000 0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">Preferred Skill Tier</label>
+              <select id="profileSkillSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
+                <option>Intermediate</option>
+                <option>Casual</option>
+                <option>Competitive</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button id="saveProfileBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-900 text-white text-sm font-bold hover:bg-emerald-800 transition shadow-sm">Save Account</button>
+            <button id="resetDemoBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition">Reset Demo Data</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VENUE OWNER DASHBOARD (S9) -->
+      <section id="view-owner" class="hidden fade-in max-w-6xl mx-auto px-4 py-7 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <p class="text-xs font-bold text-slate-500 uppercase">Selected Venue Occupancy</p>
+            <p id="kpiOccupancy" class="text-2xl font-extrabold text-purple-950 mt-1">60%</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <p class="text-xs font-bold text-slate-500 uppercase">Confirmed Revenue</p>
+            <p id="kpiRevenue" class="text-2xl font-extrabold text-emerald-900 mt-1">90 JOD</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <p class="text-xs font-bold text-slate-500 uppercase">Sync Status</p>
+            <p class="text-base font-extrabold text-emerald-700 mt-2">Live · &lt; 2s Sync Active</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-purple-950">Venue Owner Daily Schedule (S9)</h2>
+              <p class="text-xs text-slate-500">Select a complex and date, then tap any open hour to log a walk-in or maintenance block.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="ownerVenueSelect" class="px-3 py-2 rounded-xl border border-purple-200 bg-purple-50 text-purple-950 text-xs font-bold"></select>
+              <select id="ownerDateSelect" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">
+                <option value="Today">Today</option>
+                <option value="Tomorrow">Tomorrow</option>
+                <option value="Fri">Fri</option>
+                <option value="Sat">Sat</option>
+              </select>
+            </div>
+          </div>
+          <div id="ownerScheduleGrid" class="overflow-x-auto"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PORTAL 2: PHASE 1 (UX RESEARCH & PROBLEM) ==================== -->
+    <div id="portal-phase1" class="hidden fade-in max-w-6xl mx-auto px-4 py-8 space-y-8">
+      <div class="bg-gradient-to-r from-emerald-950 to-teal-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">Phase 1 · Design Thinking &amp; UX Research</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-3">Understand, Define, and Explore the Problem</h2>
+        <p class="text-sm text-emerald-100 mt-2 max-w-3xl">Qualitative interviews with local Jordanian players and team organizers, empathy mapping, Point-of-View problem framing, 5 Whys root-cause analysis, and Brainwriting ideation.</p>
+      </div>
+
+      <!-- Group Members -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-extrabold text-emerald-950 mb-4">Project Team Members</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold text-slate-900">محمد جمال دعمش</p><p class="text-xs text-slate-500 font-mono mt-0.5">202211723</p></div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold text-slate-900">محمد اكرم</p><p class="text-xs text-slate-500 font-mono mt-0.5">202320303</p></div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold text-slate-900">عادل عامر جعارة</p><p class="text-xs text-slate-500 font-mono mt-0.5">202411603</p></div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold text-slate-900">ملاك جواد شقير</p><p class="text-xs text-slate-500 font-mono mt-0.5">202410876</p></div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold text-slate-900">محمد ناصر راضي توفيق</p><p class="text-xs text-slate-500 font-mono mt-0.5">202310977</p></div>
+        </div>
+      </div>
+
+      <!-- Stakeholder Matrix -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">Primary Users</span>
+          <h4 class="text-base font-extrabold text-slate-900 mt-2">Players &amp; Team Captains</h4>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">University students and amateur athletes playing weekly 5-a-side football, padel, and basketball. Need live slot visibility, instant booking, quick replacement matchmaking, and fair cost-splitting.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 text-xs font-bold">Secondary Users</span>
+          <h4 class="text-base font-extrabold text-slate-900 mt-2">Venue Owners &amp; Receptionists</h4>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Sports facility managers and on-site staff who need to maximize pitch occupancy, prevent double-bookings between app and walk-in customers, and reduce no-shows.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Tertiary Users</span>
+          <h4 class="text-base font-extrabold text-slate-900 mt-2">Platform Admins &amp; Support</h4>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">System administrators and support staff responsible for peak-hour reliability (Thu–Fri evenings), payment/cancellation dispute resolution, and stadium verification.</p>
+        </div>
+      </div>
+
+      <!-- Empathy Map (4 Respondents) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-emerald-950">Empathy Map (Evidence from 4 Respondents)</h3>
+          <p class="text-xs text-slate-500">Participants: Renad Ihdoosh, Ruba Alawneh, Layan Jamal, and Sabaa Shnawer.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+            <h4 class="font-extrabold text-emerald-950">SAY</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700">
+              <li>"I have to message five different stadiums on WhatsApp just to find one free hour."</li>
+              <li>"Two players canceled an hour before the match, and now we don't have a full team."</li>
+              <li>"Collecting money from everyone after the game is always a headache."</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1.5">
+            <h4 class="font-extrabold text-sky-950">THINK</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700">
+              <li>I might lose the last good evening time slot if the venue manager replies late.</li>
+              <li>I wish there were an easy way to invite nearby players who want to play tonight.</li>
+              <li>A centralized system with clear pricing and instant confirmation would save so much effort.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
+            <h4 class="font-extrabold text-amber-950">DO</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700">
+              <li>Call or message multiple stadium managers to check open slots.</li>
+              <li>Create polls in WhatsApp groups days ahead to confirm attendance.</li>
+              <li>Post on social media or ask friends of friends to fill missing spots, then manually track cash shares.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-1.5">
+            <h4 class="font-extrabold text-rose-950">FEEL</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700">
+              <li>Stressed when coordinating 10–14 people across multiple chat groups.</li>
+              <li>Frustrated by slow venue responses and last-minute player dropouts.</li>
+              <li>Worried about losing deposits or paying extra out of pocket when teammates skip.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- POV, Selected HMW & 5 Whys -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold text-emerald-950">POV Statement &amp; Selected HMW</h3>
+          <div class="p-4 rounded-xl bg-emerald-50 border-l-4 border-emerald-800 text-sm text-slate-800">
+            <p class="font-bold text-emerald-950 text-xs uppercase mb-1">Point-of-View (POV)</p>
+            Recreational athletes and team organizers who want to play regular group sports <strong>need</strong> a fast, reliable way to book available sports fields in real time and connect with nearby players to fill open team spots <strong>because</strong> manual phone/WhatsApp booking and fragmented group-chat coordination cause delays, double bookings, and last-minute match cancellations.
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50 border-l-4 border-teal-700 text-sm text-slate-800">
+            <p class="font-bold text-teal-950 text-xs uppercase mb-1">Selected "How Might We...?"</p>
+            "How might we enable players to reserve available sports fields instantly while seamlessly connecting with nearby players to complete their teams?"
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <p class="font-bold text-slate-900 uppercase mb-1">Selected Concept (Brainwriting)</p>
+            <strong>Integrated Real-Time Booking &amp; Open Matchmaking Platform:</strong> Combines live slot booking, an Open Matchmaking lobby, automated CliQ/cash cost-splitting, waitlist alerts, and a venue walk-in schedule dashboard.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-emerald-950">5 Whys Root Cause Analysis</h3>
+          <ol class="space-y-2.5 text-xs text-slate-700">
+            <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-100"><strong>Why 1:</strong> Players struggle to hold matches smoothly because checking availability takes too long and last-minute dropouts cancel games.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-100"><strong>Why 2:</strong> Venues rely on manual WhatsApp/phone replies rather than a live calendar, and organizers have no quick way to replace absent players.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-100"><strong>Why 3:</strong> There is no centralized local digital platform connecting Jordanian sports facilities with active community players.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-100"><strong>Why 4:</strong> Generic social apps (WhatsApp/Instagram) lack structured scheduling, real-time inventory sync, and player-matching tools.</li>
+            <li class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><strong>Why 5 (Root Cause):</strong> Pitch inventory management and team roster/payment coordination are treated as disconnected manual tasks instead of one integrated digital workflow.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PORTAL 3: PHASE 2 (PRODUCT & UX SPEC) ==================== -->
+    <div id="portal-phase2" class="hidden fade-in max-w-6xl mx-auto px-4 py-8 space-y-8">
+      <div class="bg-gradient-to-r from-slate-900 to-emerald-950 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">Phase 2 · Product Definition &amp; UX Specification</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-3">Product Vision, Lean Canvas, Requirements &amp; Architecture</h2>
+        <p class="text-sm text-slate-200 mt-2 max-w-3xl">Complete specification translating Phase 1 insights into MVP scope, business assumptions, UG1–UG5, FR1–FR6, NFR1–NFR5, Task Flows, Screen Map (S1–S9), and interaction patterns.</p>
+      </div>
+
+      <!-- Product Vision & Scope -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-extrabold text-emerald-950">1. Product Vision &amp; MVP Scope</h3>
+        <div class="p-4 rounded-xl bg-emerald-50 border-l-4 border-emerald-800 text-sm text-slate-800 italic">
+          "For university students and amateur players in Jordan who lose time chasing WhatsApp replies for open pitches and dealing with last-minute team dropouts, Malaebna is a mobile platform that pairs live venue schedules with quick local matchmaking and fair cost-splitting."
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <p class="font-extrabold text-emerald-900 uppercase">In-Scope (MVP v1)</p>
+            <ul class="list-disc pl-4 space-y-1 text-slate-700">
+              <li>Live search &amp; filters (Football, Padel, Basketball) by area, date, hour &amp; price.</li>
+              <li>Instant booking with 5-minute checkout lock &amp; digital QR pass.</li>
+              <li>Open Matchmaking feed &amp; lobby with skill-tier filtering.</li>
+              <li>Automated per-player cost split with CliQ reference &amp; cash pledges.</li>
+              <li>Venue Owner daily schedule grid for walk-in &amp; phone bookings.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <p class="font-extrabold text-slate-600 uppercase">Out-of-Scope (Deferred)</p>
+            <ul class="list-disc pl-4 space-y-1 text-slate-600">
+              <li>Formal tournament brackets, league tables, or referee scheduling.</li>
+              <li>Live match video streaming, highlights, or wearable fitness tracking.</li>
+              <li>In-app sportswear store or equipment rental checkout.</li>
+              <li>Full club ERP/accounting software and open social video feeds.</li>
+              <li>Dedicated back-office admin panels for tertiary support staff.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9-Block Lean Canvas -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-extrabold text-emerald-950">2. Nine-Block Lean Canvas</h3>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1"><p class="font-extrabold text-emerald-900">1. PROBLEM</p><p>Slow manual WhatsApp/phone booking; last-minute dropouts; awkward cash collection.</p></div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1"><p class="font-extrabold text-emerald-900">4. SOLUTION</p><p>Live slot search + 5-min hold; Open Matchmaking lobby; CliQ/cash cost-split; Venue grid.</p></div>
+          <div class="p-3 rounded-xl border border-emerald-300 bg-emerald-50 space-y-1"><p class="font-extrabold text-emerald-900">3. UNIQUE VALUE PROP.</p><p><strong>"Book a pitch in seconds, fill your squad in minutes."</strong> OpenTable meets Meetup for sports.</p></div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1"><p class="font-extrabold text-emerald-900">9. UNFAIR ADVANTAGE</p><p>Hyper-local two-sided network effect + university sports club partnerships.</p></div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1"><p class="font-extrabold text-emerald-900">2. CUSTOMER SEGMENTS</p><p><strong>Primary:</strong> University students &amp; amateur players (18–30). <strong>Secondary:</strong> Stadium staff.</p></div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1"><p class="font-extrabold text-emerald-900">8. KEY METRICS</p><p>Booking completion rate; Open Match fill rate; repeat weekly bookings; off-peak occupancy.</p></div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1"><p class="font-extrabold text-emerald-900">5. CHANNELS</p><p>Campus ambassadors, Instagram/TikTok sports pages, direct complex onboarding.</p></div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1 md:col-span-2"><p class="font-extrabold text-emerald-900">7. COST STRUCTURE</p><p>Cloud hosting, real-time sync &amp; push notifications; CliQ reference verification; local venue onboarding &amp; support.</p></div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1"><p class="font-extrabold text-emerald-900">6. REVENUE STREAMS</p><p>Small commission per confirmed booking; promoted weekend evening placements.</p></div>
+        </div>
+      </div>
+
+      <!-- Requirements Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-emerald-950">3. Functional Requirements (FR1–FR6)</h3>
+          <ul class="space-y-2 text-xs text-slate-700">
+            <li class="p-2.5 rounded-xl bg-slate-50"><strong>FR1 — Real-Time Discovery (UG1):</strong> Filter by sport, area, date, hour &amp; price showing live slots.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50"><strong>FR2 — Instant 5-Min Lock &amp; QR Pass (UG1):</strong> Hold selected slot during checkout &amp; issue QR ID.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50"><strong>FR3 — Open Matchmaking Lobby (UG2, UG3):</strong> Toggle public match, set missing spots &amp; skill tier.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50"><strong>FR4 — Auto Cost-Split &amp; Tracker (UG4):</strong> Divide pitch fee &amp; track CliQ/cash pledges.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50"><strong>FR5 — Lobby Chat &amp; Smart Alerts (UG2–UG4):</strong> Temporary match chat + 2-hr &amp; waitlist alerts.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50"><strong>FR6 — Venue Schedule Portal (UG5):</strong> Daily timeline to log walk-ins &amp; prevent double-bookings.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-emerald-950">4. Non-Functional Requirements (NFR1–NFR5)</h3>
+          <ul class="space-y-2 text-xs text-slate-700">
+            <li class="p-2.5 rounded-xl bg-slate-50"><strong>NFR1 — Real-Time Sync (&lt; 2s):</strong> Slot locks sync across all sessions within 2 seconds.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50"><strong>NFR2 — Task Efficiency (&lt; 60s):</strong> Returning users confirm a booking in ≤ 4 taps from Home.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50"><strong>NFR3 — Peak Reliability (99.5%):</strong> Zero planned maintenance Thu–Fri, 14:00–23:00.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50"><strong>NFR4 — Security &amp; Privacy:</strong> TLS 1.3 / AES-256 encryption + strict Role-Based Access Control.</li>
+            <li class="p-2.5 rounded-xl bg-slate-50"><strong>NFR5 — Bilingual &amp; Local:</strong> Full Arabic (RTL) &amp; English (LTR) support with JOD currency.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Diagrams Gallery (Task Flows + Screen Map) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-extrabold text-emerald-950">5. Task-Flow &amp; Screen-Mapping Diagrams</h3>
+            <p class="text-xs text-slate-500">Switch between the three primary task flows and the complete S1–S9 Screen-Flow Architecture Map.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-diag="flow1" class="diag-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-900 text-white">Task Flow 1 (UG1)</button>
+            <button type="button" data-diag="flow2" class="diag-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Task Flow 2 (UG2/4)</button>
+            <button type="button" data-diag="flow3" class="diag-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Task Flow 3 (UG3)</button>
+            <button type="button" data-diag="map" class="diag-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Screen Map (S1–S9)</button>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-3 overflow-hidden">
+          <img id="activeDiagramImg" src="assets/diagrams/flow1_booking.png" alt="UX Diagram" class="w-full h-auto rounded-xl" />
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Malaebna · Complete Design Thinking &amp; UX Project (Phase 1, Phase 2 &amp; Live Prototype)</span>
+      <span>University Group Project · Jordan</span>
+    </div>
+  </footer>
+
+  <!-- MODAL: AUTH / OTP ONBOARDING (S1) -->
+  <div id="authModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-emerald-950">Sign In via Phone OTP (S1)</h3>
+        <button id="closeAuthModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-bold text-sm">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Mobile Number (Jordan)</label>
+          <input id="otpPhoneInput" type="text" value="+962 79 123 4567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Account Role</label>
+          <select id="otpRoleSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
+            <option value="player">Player / Team Captain</option>
+            <option value="owner">Venue Owner / Receptionist</option>
+          </select>
+        </div>
+        <button id="sendOtpBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-900 text-white text-sm font-bold hover:bg-emerald-800">Verify &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VENUE DETAILS, CHECKOUT & QR PASS (S3 / S4 / S5) -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="relative h-40 bg-slate-900">
+        <img id="modalVenueImg" src="" alt="Venue preview" class="w-full h-full object-cover opacity-85" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+        <button id="closeModalBtn" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-slate-800 hover:bg-white font-bold text-sm shadow">✕</button>
+        <div class="absolute bottom-3 left-4 right-4 text-white">
+          <h3 id="modalVenueTitle" class="text-xl font-extrabold"></h3>
+          <p id="modalVenueMeta" class="text-xs text-slate-200"></p>
+        </div>
+      </div>
+      <div id="modalBody" class="p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK JOIN OPEN MATCH (S6) -->
+  <div id="joinModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Confirm Match Spot</h3>
+        <button id="closeJoinModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-bold text-sm">✕</button>
+      </div>
+      <div id="joinModalBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: VENUE WALK-IN LOG (S9 Bottom-Sheet) -->
+  <div id="ownerModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-purple-950">Log Walk-In / Block Slot</h3>
+        <button id="closeOwnerModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-bold text-sm">✕</button>
+      </div>
+      <p id="ownerModalSlot" class="text-xs font-semibold text-slate-500"></p>
+      <input id="walkinNameInput" type="text" placeholder="Customer name (e.g., Ahmad - Phone)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+      <input id="walkinPhoneInput" type="text" placeholder="Phone number (optional, e.g., 079xxxxxxx)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+      <div class="flex gap-2">
+        <button id="confirmWalkinBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-purple-800 text-white text-sm font-bold hover:bg-purple-700">Block Walk-In</button>
+        <button id="confirmMaintBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 text-sm font-bold hover:bg-slate-300">Maintenance</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-xl"></div>
+
+  <script>
+    const STORAGE_KEY = 'malaebna_full_portal_v1';
+    const IMG_FOOTBALL_NIGHT = "assets/images/pitch_night.jpg";
+    const IMG_PADEL = "assets/images/padel_court.jpg";
+    const IMG_BASKETBALL = "assets/images/basketball_court.jpg";
+    const IMG_FOOTBALL_DAY = "assets/images/pitch_day.jpg";
+    const DIAGRAMS = {
+      flow1: "assets/diagrams/flow1_booking.png",
+      flow2: "assets/diagrams/flow2_lobby.png",
+      flow3: "assets/diagrams/flow3_solo.png",
+      map: "assets/diagrams/screen_map.png"
+    };
+    const DATES = ['Today', 'Tomorrow', 'Fri', 'Sat'];
+
+    function defaultSlots(pattern) {
+      const times = ['18:00', '19:00', '20:00', '21:00', '22:00'];
+      return times.map((t, i) => ({ time: t, status: pattern[i] || 'open', note: '' }));
+    }
+
+    function createInitialState() {
+      return {
+        portal: 'app',
+        role: 'player',
+        tab: 'explore',
+        lang: 'en',
+        sport: 'all',
+        area: 'all',
+        search: '',
+        skillFilter: 'all',
+        selectedDate: 'Today',
+        ownerVenueId: 'v1',
+        ownerDate: 'Today',
+        user: { name: 'Adel Jaara', phone: '+962 79 000 0000', cliq: 'ADEL962', skill: 'Intermediate' },
+        venues: [
+          {
+            id: 'v1', name: 'Sweileh 5s Turf', area: 'Sweileh', distance: '1.1 km', rating: '4.9', sport: 'Football', surface: 'FIFA Pro Turf', price: 30,
+            img: IMG_FOOTBALL_NIGHT, amenities: ['LED Floodlights', 'Free Parking', 'Showers'],
+            schedule: {
+              Today: defaultSlots(['booked', 'open', 'waitlist', 'open', 'open']),
+              Tomorrow: defaultSlots(['open', 'booked', 'open', 'open', 'waitlist']),
+              Fri: defaultSlots(['booked', 'booked', 'waitlist', 'open', 'open']),
+              Sat: defaultSlots(['open', 'open', 'booked', 'open', 'open'])
+            }
+          },
+          {
+            id: 'v2', name: 'Khalda Padel Arena', area: 'Khalda', distance: '2.4 km', rating: '4.8', sport: 'Padel', surface: 'Panoramic Glass', price: 28,
+            img: IMG_PADEL, amenities: ['Panoramic Court', 'Racket Rental', 'Espresso Bar'],
+            schedule: {
+              Today: defaultSlots(['open', 'booked', 'open', 'waitlist', 'booked']),
+              Tomorrow: defaultSlots(['open', 'open', 'booked', 'open', 'open']),
+              Fri: defaultSlots(['waitlist', 'booked', 'booked', 'open', 'open']),
+              Sat: defaultSlots(['open', 'open', 'open', 'booked', 'open'])
+            }
+          },
+          {
+            id: 'v3', name: 'University St. Stadium', area: 'University St.', distance: '0.8 km', rating: '4.7', sport: 'Football', surface: '5v5 Cushion Turf', price: 25,
+            img: IMG_FOOTBALL_DAY, amenities: ['Student Discount', 'Lockers', 'Prayer Room'],
+            schedule: {
+              Today: defaultSlots(['open', 'open', 'booked', 'open', 'waitlist']),
+              Tomorrow: defaultSlots(['open', 'booked', 'open', 'open', 'open']),
+              Fri: defaultSlots(['booked', 'waitlist', 'open', 'booked', 'open']),
+              Sat: defaultSlots(['open', 'open', 'open', 'open', 'booked'])
+            }
+          },
+          {
+            id: 'v4', name: 'Abdoun Hoops Court', area: 'Abdoun', distance: '4.2 km', rating: '4.9', sport: 'Basketball', surface: 'Pro Acrylic', price: 24,
+            img: IMG_BASKETBALL, amenities: ['Digital Scoreboard', 'Floodlights', 'Parking'],
+            schedule: {
+              Today: defaultSlots(['waitlist', 'open', 'open', 'booked', 'open']),
+              Tomorrow: defaultSlots(['open', 'open', 'waitlist', 'open', 'open']),
+              Fri: defaultSlots(['open', 'booked', 'open', 'open', 'waitlist']),
+              Sat: defaultSlots(['open', 'open', 'booked', 'open', 'open'])
+            }
+          }
+        ],
+        openMatches: [
+          { id: 'm1', venue: 'Sweileh 5s Turf', sport: 'Football', time: 'Today · 20:00', skill: 'Intermediate', totalPrice: 30, totalSpots: 10, filled: 8, costPerPlayer: 3.0, captain: 'Omar K.', positions: ['GK', 'DEF'], joinedByUser: false },
+          { id: 'm2', venue: 'Khalda Padel Arena', sport: 'Padel', time: 'Today · 21:00', skill: 'Casual', totalPrice: 28, totalSpots: 4, filled: 3, costPerPlayer: 7.0, captain: 'Layan J.', positions: ['Any'], joinedByUser: false },
+          { id: 'm3', venue: 'University St. Stadium', sport: 'Football', time: 'Thu · 19:00', skill: 'Competitive', totalPrice: 25, totalSpots: 10, filled: 7, costPerPlayer: 2.5, captain: 'Tariq M.', positions: ['MID', 'FWD'], joinedByUser: false }
+        ],
+        bookings: [
+          {
+            id: 'MALA-4821', venueId: 'v1', venue: 'Sweileh 5s Turf', date: 'Today', time: '21:00', totalPrice: 30,
+            openMatchmaking: true, missingSpots: 2,
+            roster: [
+              { name: 'Adel Jaara (You)', pos: 'MID', status: 'Paid via CliQ' },
+              { name: 'Mohammad Akram', pos: 'FWD', status: 'Paid via CliQ' },
+              { name: 'Malak Shqair', pos: 'DEF', status: 'Cash Pledge' },
+              { name: 'Mohammad Jamal', pos: 'GK', status: 'Pending' }
+            ],
+            requests: [
+              { name: 'Ruba Alawneh', pos: 'MID', rating: '96%' }
+            ],
+            chat: [
+              { sender: 'Adel', time: '18:10', text: 'Booked Pitch A for 9 PM! Please log your CliQ ref or cash pledge.' },
+              { sender: 'Akram', time: '18:14', text: 'Sent 3 JOD via CliQ, see you guys 15 mins early.' }
+            ]
+          }
+        ],
+        activeBookingIdx: 0
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return createInitialState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch (e) {}
+    }
+
+    let STATE = loadState();
+    let timerId = null;
+    let secondsLeft = 300;
+    let ownerTarget = null;
+    let joinTargetId = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function switchPortal(portal) {
+      STATE.portal = portal;
+      saveState();
+      document.querySelectorAll('.portal-btn').forEach(btn => {
+        const active = btn.dataset.portal === portal;
+        btn.className = active
+          ? 'portal-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-600 text-white whitespace-nowrap transition'
+          : 'portal-btn px-3 py-1.5 rounded-lg font-semibold text-emerald-200 hover:bg-emerald-900 whitespace-nowrap transition';
+      });
+      ['app', 'phase1', 'phase2'].forEach(p => {
+        document.getElementById('portal-' + p).classList.toggle('hidden', p !== portal);
+      });
+      const isApp = portal === 'app';
+      document.getElementById('playerNav').classList.toggle('hidden', !isApp || STATE.role === 'owner');
+      document.getElementById('roleSwitcherWrap').classList.toggle('hidden', !isApp);
+      document.getElementById('authBtn').classList.toggle('hidden', !isApp);
+    }
+
+    function switchTab(tab) {
+      STATE.tab = tab;
+      saveState();
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-tab px-3.5 py-2 rounded-xl text-sm font-bold bg-emerald-900 text-white transition whitespace-nowrap'
+          : 'nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap';
+      });
+      ['explore', 'open', 'my', 'profile', 'owner'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', STATE.role === 'owner' ? v !== 'owner' : v !== tab);
+      });
+      if (tab === 'open') renderOpenMatches();
+      if (tab === 'my') renderMyLobby();
+      if (tab === 'profile') syncProfileUI();
+    }
+
+    function setRole(role) {
+      STATE.role = role;
+      saveState();
+      const isOwner = role === 'owner';
+      document.getElementById('rolePlayerBtn').className = isOwner ? 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition' : 'px-3 py-1.5 rounded-lg bg-emerald-900 text-white shadow-sm transition';
+      document.getElementById('roleOwnerBtn').className = isOwner ? 'px-3 py-1.5 rounded-lg bg-purple-800 text-white shadow-sm transition' : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('playerNav').classList.toggle('hidden', STATE.portal !== 'app' || isOwner);
+      if (isOwner) {
+        ['explore', 'open', 'my', 'profile'].forEach(v => document.getElementById('view-' + v).classList.add('hidden'));
+        document.getElementById('view-owner').classList.remove('hidden');
+        renderOwnerSchedule();
+      } else {
+        switchTab(STATE.tab);
+        renderVenues();
+      }
+    }
+
+    function renderExploreDateStrip() {
+      document.getElementById('exploreDateStrip').innerHTML = DATES.map(d => `
+        <button type="button" onclick="setExploreDate('${d}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${STATE.selectedDate === d ? 'bg-emerald-900 text-white border-emerald-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">${d}</button>
+      `).join('');
+    }
+
+    window.setExploreDate = function(d) {
+      STATE.selectedDate = d;
+      saveState();
+      renderExploreDateStrip();
+      renderVenues();
+    };
+
+    function renderVenues() {
+      renderExploreDateStrip();
+      document.getElementById('myBadge').textContent = STATE.bookings.length;
+      const grid = document.getElementById('venuesGrid');
+      const filtered = STATE.venues.filter(v => {
+        const matchSport = STATE.sport === 'all' || v.sport === STATE.sport;
+        const matchArea = STATE.area === 'all' || v.area === STATE.area;
+        const q = STATE.search.trim().toLowerCase();
+        const matchSearch = !q || v.name.toLowerCase().includes(q) || v.area.toLowerCase().includes(q) || v.sport.toLowerCase().includes(q);
+        return matchSport && matchArea && matchSearch;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">No pitches match your filters. Try clearing your search.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(v => {
+        const daySlots = v.schedule[STATE.selectedDate] || [];
+        const openCount = daySlots.filter(s => s.status === 'open').length;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-emerald-700 transition flex flex-col">
+            <div class="relative h-48 bg-slate-200">
+              <img src="${v.img}" alt="${v.name}" class="w-full h-full object-cover" />
+              <div class="absolute top-3 left-3 flex gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-xs font-bold backdrop-blur-sm">${v.sport}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/90 text-slate-800 text-xs font-bold backdrop-blur-sm">★ ${v.rating}</span>
+              </div>
+              <div class="absolute bottom-3 right-3 px-3 py-1 rounded-xl bg-emerald-900 text-white text-xs font-extrabold shadow">
+                ${v.price} JOD / hr
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="text-lg font-extrabold text-slate-900">${v.name}</h4>
+                  <span class="text-xs font-semibold text-slate-500">${v.distance}</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">${v.area} · ${v.surface} · ${v.amenities.join(' · ')}</p>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  ${daySlots.map(s => {
+                    if (s.status === 'open') return `<button type="button" onclick="quickBookSlot('${v.id}','${s.time}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold transition">${s.time}</button>`;
+                    if (s.status === 'waitlist') return `<button type="button" onclick="setWaitlist('${v.name}','${s.time}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition">${s.time}</button>`;
+                    return `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-400 border border-slate-200 text-xs font-semibold line-through">${s.time}</span>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs font-bold ${openCount ? 'text-emerald-700' : 'text-amber-700'}">${openCount} open slots (${STATE.selectedDate})</span>
+                <button type="button" onclick="openVenueModal('${v.id}')" class="px-4 py-2 rounded-xl bg-emerald-900 text-white text-xs font-bold hover:bg-emerald-800 transition">Live Calendar &amp; Book</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    window.quickBookSlot = function(venueId, time) { openVenueModal(venueId); startCheckout(venueId, time); };
+
+    window.openVenueModal = function(venueId) {
+      const v = STATE.venues.find(x => x.id === venueId);
+      if (!v) return;
+      clearInterval(timerId);
+      document.getElementById('modalVenueImg').src = v.img;
+      document.getElementById('modalVenueTitle').textContent = v.name;
+      document.getElementById('modalVenueMeta').textContent = `${v.sport} · ${v.area} · ${v.surface} · ${v.price} JOD/hr`;
+      renderCalendarStep(v);
+      document.getElementById('bookingModal').classList.remove('hidden');
+    };
+
+    function renderCalendarStep(v) {
+      const daySlots = v.schedule[STATE.selectedDate] || [];
+      document.getElementById('modalBody').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex gap-2 overflow-x-auto pb-1">
+            ${DATES.map(d => `<button type="button" onclick="selectModalDate('${v.id}','${d}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border ${STATE.selectedDate === d ? 'bg-emerald-900 text-white border-emerald-900' : 'bg-slate-50 text-slate-700 border-slate-200'}">${d}</button>`).join('')}
+          </div>
+          <p class="text-xs font-semibold text-slate-600">Tap a Green slot to hold it for 5 minutes:</p>
+          <div class="grid grid-cols-3 gap-2.5">
+            ${daySlots.map(s => {
+              if (s.status === 'open') return `<button type="button" onclick="startCheckout('${v.id}','${s.time}')" class="py-3 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 text-sm font-extrabold hover:bg-emerald-100 transition">${s.time}<br><span class="text-[11px] font-semibold">Open · ${v.price} JOD</span></button>`;
+              if (s.status === 'waitlist') return `<button type="button" onclick="setWaitlist('${v.name}','${s.time}')" class="py-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 text-sm font-extrabold hover:bg-amber-100 transition">${s.time}<br><span class="text-[11px] font-semibold">Waitlist</span></button>`;
+              return `<button type="button" disabled class="py-3 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-sm font-semibold cursor-not-allowed">${s.time}<br><span class="text-[11px]">Booked</span></button>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    window.selectModalDate = function(venueId, dateLabel) {
+      STATE.selectedDate = dateLabel;
+      saveState();
+      renderExploreDateStrip();
+      renderVenues();
+      const v = STATE.venues.find(x => x.id === venueId);
+      if (v) renderCalendarStep(v);
+    };
+
+    window.setWaitlist = function(name, time) {
+      document.getElementById('bookingModal').classList.add('hidden');
+      showToast(`Waitlist alert active for ${name} (${STATE.selectedDate} at ${time}).`);
+    };
+
+    window.startCheckout = function(venueId, time) {
+      const v = STATE.venues.find(x => x.id === venueId);
+      secondsLeft = 300;
+      clearInterval(timerId);
+      document.getElementById('modalBody').innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-900">5-Minute Slot Hold (${STATE.selectedDate} · ${time})</span>
+            <span id="countdownClock" class="font-mono text-sm font-extrabold text-amber-900">05:00</span>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-bold text-slate-800">Split ${v.price} JOD Across:</span>
+              <span id="splitCountLabel" class="font-extrabold text-emerald-900">10 players</span>
+            </div>
+            <input id="splitSlider" type="range" min="2" max="14" value="10" class="w-full accent-emerald-800" />
+            <p class="text-xs text-slate-600">Per-Player Share: <strong id="perPlayerFee" class="text-emerald-900 text-sm">${(v.price / 10).toFixed(2)} JOD</strong></p>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-slate-600">Payment Method</label>
+            <select id="payMethod" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
+              <option value="Paid via CliQ">CliQ Transfer Reference (Alias: ${STATE.user.cliq})</option>
+              <option value="Cash Pledge">Cash-on-Arrival Pledge</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="openVenueModal('${v.id}')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200">Back</button>
+            <button type="button" onclick="confirmBooking('${v.id}','${time}')" class="flex-1 py-2.5 rounded-xl bg-emerald-900 text-white text-sm font-bold hover:bg-emerald-800 transition">Confirm &amp; Issue QR Pass</button>
+          </div>
+        </div>`;
+
+      const slider = document.getElementById('splitSlider');
+      slider.addEventListener('input', () => {
+        const n = parseInt(slider.value, 10) || 10;
+        document.getElementById('splitCountLabel').textContent = n + ' players';
+        document.getElementById('perPlayerFee').textContent = (v.price / n).toFixed(2) + ' JOD';
+      });
+
+      timerId = setInterval(() => {
+        secondsLeft--;
+        const el = document.getElementById('countdownClock');
+        if (!el) { clearInterval(timerId); return; }
+        el.textContent = `${String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:${String(secondsLeft % 60).padStart(2, '0')}`;
+        if (secondsLeft <= 0) {
+          clearInterval(timerId);
+          showToast('5-minute slot hold expired. Refreshing slots.');
+          openVenueModal(v.id);
+        }
+      }, 1000);
+    };
+
+    window.confirmBooking = function(venueId, time) {
+      clearInterval(timerId);
+      const v = STATE.venues.find(x => x.id === venueId);
+      const payStatus = document.getElementById('payMethod').value;
+      const slot = (v.schedule[STATE.selectedDate] || []).find(s => s.time === time);
+      if (slot) { slot.status = 'booked'; slot.note = STATE.user.name + ' (App)'; }
+      const code = 'MALA-' + Math.floor(1000 + Math.random() * 9000);
+      STATE.bookings.unshift({
+        id: code, venueId: v.id, venue: v.name, date: STATE.selectedDate, time, totalPrice: v.price,
+        openMatchmaking: false, missingSpots: 2,
+        roster: [{ name: `${STATE.user.name} (You)`, pos: 'MID', status: payStatus }],
+        requests: [],
+        chat: [{ sender: STATE.user.name.split(' ')[0], time: 'Now', text: `Reserved ${v.name} for ${STATE.selectedDate} at ${time}!` }]
+      });
+      STATE.activeBookingIdx = 0;
+      saveState();
+      renderVenues();
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="text-center space-y-3 py-2">
+          <div class="inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-emerald-50 border-2 border-emerald-700 mx-auto">
+            <svg viewBox="0 0 64 64" class="w-16 h-16 text-emerald-900" fill="currentColor">
+              <rect x="6" y="6" width="18" height="18" rx="2"/><rect x="40" y="6" width="18" height="18" rx="2"/>
+              <rect x="6" y="40" width="18" height="18" rx="2"/><rect x="30" y="30" width="8" height="8"/>
+              <rect x="42" y="42" width="16" height="16" rx="2"/>
+            </svg>
+          </div>
+          <h4 class="text-lg font-extrabold text-emerald-950">Booking Confirmed · ${code}</h4>
+          <p class="text-xs text-slate-600">${v.name} · ${STATE.selectedDate} at ${time} (${v.price} JOD)</p>
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="copyInvite('${v.name}','${STATE.selectedDate} ${time}')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-slate-200">Copy WhatsApp Invite</button>
+            <button type="button" onclick="goToLobby()" class="flex-1 py-2.5 rounded-xl bg-emerald-900 text-white text-xs font-bold hover:bg-emerald-800">Manage Lobby (S7)</button>
+          </div>
+        </div>`;
+    };
+
+    window.copyInvite = function(name, when) {
+      const txt = `Join my match at ${name} (${when}) on Malaebna!`;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast('WhatsApp invite link copied!');
+    };
+
+    window.goToLobby = function() {
+      document.getElementById('bookingModal').classList.add('hidden');
+      switchTab('my');
+    };
+
+    function renderOpenMatches() {
+      const grid = document.getElementById('openMatchesGrid');
+      const list = STATE.openMatches.filter(m => STATE.skillFilter === 'all' || m.skill === STATE.skillFilter);
+      document.getElementById('openBadge').textContent = list.length;
+      grid.innerHTML = list.map(m => {
+        const left = m.totalSpots - m.filled;
+        const pct = Math.round((m.filled / m.totalSpots) * 100);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-900 text-xs font-bold">${m.sport} · ${m.skill}</span>
+                  <h3 class="text-base font-extrabold text-slate-900 mt-1.5">${m.venue}</h3>
+                  <p class="text-xs text-slate-500">${m.time} · Captain: ${m.captain}</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-lg font-extrabold text-emerald-900">${m.costPerPlayer.toFixed(2)} JOD</p>
+                  <p class="text-[11px] text-slate-400">per player</p>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-600">${m.filled}/${m.totalSpots} Joined</span>
+                  <span class="${left > 0 ? 'text-amber-700' : 'text-slate-400'}">${left > 0 ? left + ' spots left' : 'Full'}</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-emerald-700 rounded-full" style="width:${pct}%"></div></div>
+              </div>
+              <p class="text-xs text-slate-500">Needed: <strong class="text-slate-700">${m.positions.join(', ')}</strong></p>
+            </div>
+            <button type="button" ${left === 0 || m.joinedByUser ? 'disabled' : ''} onclick="openJoinModal('${m.id}')" class="w-full py-2.5 rounded-xl ${m.joinedByUser ? 'bg-emerald-100 text-emerald-900 cursor-default' : left > 0 ? 'bg-sky-700 hover:bg-sky-800 text-white' : 'bg-slate-100 text-slate-400 cursor-not-allowed'} text-xs font-bold transition">
+              ${m.joinedByUser ? 'Joined ✓' : left > 0 ? 'Claim Open Spot' : 'Match Full'}
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    window.openJoinModal = function(id) {
+      const m = STATE.openMatches.find(x => x.id === id);
+      if (!m || m.filled >= m.totalSpots) return;
+      joinTargetId = id;
+      document.getElementById('joinModalBody').innerHTML = `
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-sm">
+          <p class="font-bold text-slate-900">${m.venue} · ${m.time}</p>
+          <p class="text-xs text-slate-600 mt-0.5">Your Share: <strong class="text-emerald-900">${m.costPerPlayer.toFixed(2)} JOD</strong></p>
+        </div>
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-600">Select Pledge Method</label>
+          <select id="joinPayType" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
+            <option value="Paid via CliQ">Log CliQ Transfer Ref</option>
+            <option value="Cash Pledge">Cash-on-Arrival Pledge</option>
+          </select>
+        </div>
+        <button type="button" onclick="confirmJoinMatch()" class="w-full py-2.5 rounded-xl bg-sky-700 text-white text-sm font-bold hover:bg-sky-800">Confirm &amp; Join Roster</button>`;
+      document.getElementById('joinModal').classList.remove('hidden');
+    };
+
+    window.confirmJoinMatch = function() {
+      const m = STATE.openMatches.find(x => x.id === joinTargetId);
+      if (!m || m.filled >= m.totalSpots) return;
+      m.filled++;
+      m.joinedByUser = true;
+      saveState();
+      document.getElementById('joinModal').classList.add('hidden');
+      renderOpenMatches();
+      showToast(`Joined ${m.venue}! Spot confirmed.`);
+    };
+
+    function renderMyLobby() {
+      const container = document.getElementById('myMatchesContainer');
+      document.getElementById('myBadge').textContent = STATE.bookings.length;
+      if (!STATE.bookings.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3"><p class="text-sm text-slate-500">You have no upcoming bookings yet.</p><button type="button" onclick="switchTab('explore')" class="px-4 py-2 rounded-xl bg-emerald-900 text-white text-xs font-bold">Explore Pitches</button></div>`;
+        return;
+      }
+      if (STATE.activeBookingIdx >= STATE.bookings.length) STATE.activeBookingIdx = 0;
+      const l = STATE.bookings[STATE.activeBookingIdx];
+      const perPlayer = (l.totalPrice / Math.max(1, l.roster.length)).toFixed(2);
+
+      container.innerHTML = `
+        <div class="flex flex-wrap gap-2 mb-4">
+          ${STATE.bookings.map((b, i) => `<button type="button" onclick="selectBooking(${i})" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${i === STATE.activeBookingIdx ? 'bg-emerald-900 text-white border-emerald-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">${b.venue} (${b.date} · ${b.time})</button>`).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">Pass ${l.id} · Lobby (S7)</span>
+                <h3 class="text-xl font-extrabold text-slate-900 mt-1">${l.venue}</h3>
+                <p class="text-xs text-slate-500">${l.date} · ${l.time} · ${l.totalPrice} JOD total (${perPlayer} JOD / player)</p>
+              </div>
+              <button type="button" onclick="cancelBooking(${STATE.activeBookingIdx})" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 hover:bg-red-100 text-xs font-bold">Cancel</button>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Open Matchmaking</p>
+                <p class="text-[11px] text-slate-500">Broadcast missing spots to solo players</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="toggleOpenMatch()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${l.openMatchmaking ? 'bg-emerald-900 text-white' : 'bg-slate-200 text-slate-700'}">${l.openMatchmaking ? 'ON' : 'OFF'}</button>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="stepSpots(-1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold">-</button>
+                  <span class="text-xs font-bold w-14 text-center">${l.missingSpots} spots</span>
+                  <button type="button" onclick="stepSpots(1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold">+</button>
+                </div>
+              </div>
+            </div>
+            ${l.requests && l.requests.length ? `
+              <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-2">
+                <p class="text-xs font-bold text-sky-900">Incoming Join Requests</p>
+                ${l.requests.map((r, rIdx) => `
+                  <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-sky-100 text-xs">
+                    <span><strong>${r.name}</strong> (${r.pos} · ${r.rating} reliable)</span>
+                    <div class="flex gap-1.5">
+                      <button type="button" onclick="approveRequest(${rIdx})" class="px-2.5 py-1 rounded bg-emerald-700 text-white font-bold">Approve</button>
+                      <button type="button" onclick="declineRequest(${rIdx})" class="px-2 py-1 rounded bg-slate-200 text-slate-700 font-bold">Skip</button>
+                    </div>
+                  </div>`).join('')}
+              </div>` : ''}
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold text-slate-500 uppercase">Roster &amp; Payment Badges</p>
+                <button type="button" onclick="addTeammatePrompt()" class="text-xs font-bold text-emerald-800 hover:underline">+ Add Friend</button>
+              </div>
+              <form id="addFriendForm" class="hidden flex gap-2 pb-1">
+                <input id="friendNameInput" type="text" placeholder="Teammate name..." class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-900 text-white text-xs font-bold">Add</button>
+              </form>
+              ${l.roster.map((p, idx) => {
+                const badgeCls = p.status === 'Paid via CliQ' ? 'bg-emerald-100 text-emerald-900' : p.status === 'Cash Pledge' ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900';
+                return `
+                  <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-100 bg-slate-50">
+                    <div><span class="text-sm font-bold text-slate-800">${p.name}</span><span class="ml-2 px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-500">${p.pos}</span></div>
+                    <button type="button" onclick="cyclePayStatus(${idx})" class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeCls}">${p.status}</button>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-base font-extrabold text-slate-900">Temporary Match Chat</h4>
+                <button type="button" onclick="copyInvite('${l.venue}','${l.date} ${l.time}')" class="text-xs font-bold text-emerald-800 hover:underline">Share WhatsApp Link</button>
+              </div>
+              <div class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                ${l.chat.map(c => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-sm"><div class="flex justify-between items-center mb-0.5"><span class="font-bold text-emerald-900 text-xs">${c.sender}</span><span class="text-[10px] text-slate-400">${c.time}</span></div><p class="text-slate-700 text-sm">${c.text}</p></div>`).join('')}
+              </div>
+            </div>
+            <form id="chatForm" class="flex gap-2">
+              <input id="chatInput" type="text" placeholder="Message teammates..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-900 text-white text-sm font-bold hover:bg-emerald-800">Send</button>
+            </form>
+          </div>
+        </div>`;
+
+      document.getElementById('chatForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('chatInput');
+        if (!inp.value.trim()) return;
+        const now = new Date();
+        l.chat.push({ sender: STATE.user.name.split(' ')[0], time: `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`, text: inp.value.trim() });
+        saveState();
+        renderMyLobby();
+      });
+      document.getElementById('addFriendForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const f = document.getElementById('friendNameInput');
+        if (!f.value.trim()) return;
+        l.roster.push({ name: f.value.trim(), pos: 'ANY', status: 'Pending' });
+        saveState();
+        renderMyLobby();
+      });
+    }
+
+    window.selectBooking = function(i) { STATE.activeBookingIdx = i; saveState(); renderMyLobby(); };
+    window.cancelBooking = function(i) {
+      const b = STATE.bookings[i];
+      const v = STATE.venues.find(x => x.id === b.venueId);
+      if (v && v.schedule[b.date]) {
+        const s = v.schedule[b.date].find(sl => sl.time === b.time);
+        if (s) { s.status = 'open'; s.note = ''; }
+      }
+      STATE.bookings.splice(i, 1);
+      STATE.activeBookingIdx = 0;
+      saveState();
+      renderVenues();
+      renderMyLobby();
+      showToast('Booking canceled and slot released.');
+    };
+    window.addTeammatePrompt = function() { document.getElementById('addFriendForm').classList.toggle('hidden'); };
+    window.approveRequest = function(rIdx) {
+      const l = STATE.bookings[STATE.activeBookingIdx];
+      const req = l.requests.splice(rIdx, 1)[0];
+      if (req) { l.roster.push({ name: req.name, pos: req.pos, status: 'Cash Pledge' }); l.missingSpots = Math.max(0, l.missingSpots - 1); }
+      saveState(); renderMyLobby(); showToast(`Approved ${req.name} to the roster.`);
+    };
+    window.declineRequest = function(rIdx) { STATE.bookings[STATE.activeBookingIdx].requests.splice(rIdx, 1); saveState(); renderMyLobby(); };
+    window.toggleOpenMatch = function() { const l = STATE.bookings[STATE.activeBookingIdx]; l.openMatchmaking = !l.openMatchmaking; saveState(); renderMyLobby(); };
+    window.stepSpots = function(delta) { const l = STATE.bookings[STATE.activeBookingIdx]; l.missingSpots = Math.max(0, Math.min(8, l.missingSpots + delta)); saveState(); renderMyLobby(); };
+    window.cyclePayStatus = function(idx) {
+      const l = STATE.bookings[STATE.activeBookingIdx];
+      const order = ['Pending', 'Cash Pledge', 'Paid via CliQ'];
+      l.roster[idx].status = order[(order.indexOf(l.roster[idx].status) + 1) % order.length];
+      saveState(); renderMyLobby();
+    };
+
+    function renderOwnerSchedule() {
+      const sel = document.getElementById('ownerVenueSelect');
+      sel.innerHTML = STATE.venues.map(v => `<option value="${v.id}" ${v.id === STATE.ownerVenueId ? 'selected' : ''}>${v.name} (${v.sport})</option>`).join('');
+      document.getElementById('ownerDateSelect').value = STATE.ownerDate;
+
+      const v = STATE.venues.find(x => x.id === STATE.ownerVenueId) || STATE.venues[0];
+      const daySlots = v.schedule[STATE.ownerDate] || [];
+      const bookedCount = daySlots.filter(s => s.status === 'booked').length;
+      document.getElementById('kpiOccupancy').textContent = Math.round((bookedCount / daySlots.length) * 100) + '%';
+      document.getElementById('kpiRevenue').textContent = (bookedCount * v.price) + ' JOD';
+      document.getElementById('ownerScheduleGrid').innerHTML = `
+        <table class="w-full text-left border-collapse min-w-[520px]">
+          <thead><tr class="border-b border-slate-200 text-xs text-slate-500"><th class="py-2.5 pr-3">Hour</th><th class="py-2.5 px-3">Status &amp; Booking Note</th><th class="py-2.5 pl-3">Action</th></tr></thead>
+          <tbody class="divide-y divide-slate-100 text-sm">
+            ${daySlots.map(s => {
+              const badge = s.status === 'open' ? 'bg-emerald-100 text-emerald-900' : s.status === 'waitlist' ? 'bg-amber-100 text-amber-900' : 'bg-purple-100 text-purple-900';
+              return `<tr><td class="py-3 pr-3 font-extrabold text-slate-800">${s.time}</td><td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badge}">${s.status.toUpperCase()} ${s.note ? '· ' + s.note : ''}</span></td><td class="py-3 pl-3">${s.status === 'open' ? `<button type="button" onclick="openOwnerModal('${v.id}','${s.time}')" class="px-3.5 py-1.5 rounded-lg bg-purple-800 text-white text-xs font-bold hover:bg-purple-700">Log Walk-In / Block</button>` : `<button type="button" onclick="releaseSlot('${v.id}','${s.time}')" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">Release Slot</button>`}</td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+    }
+
+    window.openOwnerModal = function(venueId, time) {
+      ownerTarget = { venueId, time };
+      document.getElementById('ownerModalSlot').textContent = `Selected: ${STATE.ownerDate} at ${time}`;
+      document.getElementById('walkinNameInput').value = '';
+      document.getElementById('walkinPhoneInput').value = '';
+      document.getElementById('ownerModal').classList.remove('hidden');
+    };
+    window.releaseSlot = function(venueId, time) {
+      const v = STATE.venues.find(x => x.id === venueId);
+      const s = (v.schedule[STATE.ownerDate] || []).find(x => x.time === time);
+      if (s) { s.status = 'open'; s.note = ''; }
+      saveState(); renderOwnerSchedule(); showToast(`Slot ${time} released and open for players.`);
+    };
+
+    function syncProfileUI() {
+      document.getElementById('profileDisplayName').textContent = STATE.user.name;
+      document.getElementById('profileDisplayPhone').textContent = `${STATE.user.phone} · Amman, Jordan`;
+      const parts = STATE.user.name.trim().split(' ');
+      document.getElementById('profileAvatar').textContent = (parts[0]?.[0] || 'U') + (parts[1]?.[0] || '');
+      document.getElementById('profileNameInput').value = STATE.user.name;
+      document.getElementById('profilePhoneInput').value = STATE.user.phone;
+      document.getElementById('cliqAliasInput').value = STATE.user.cliq;
+      document.getElementById('profileSkillSelect').value = STATE.user.skill;
+    }
+
+    // Wire Portal, Diagram, and App controls
+    document.querySelectorAll('.portal-btn').forEach(btn => btn.addEventListener('click', () => switchPortal(btn.dataset.portal)));
+    document.querySelectorAll('.diag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.diag;
+        document.getElementById('activeDiagramImg').src = DIAGRAMS[key];
+        document.querySelectorAll('.diag-btn').forEach(b => {
+          const active = b.dataset.diag === key;
+          b.className = active ? 'diag-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-900 text-white' : 'diag-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+      });
+    });
+
+    document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('rolePlayerBtn').addEventListener('click', () => setRole('player'));
+    document.getElementById('roleOwnerBtn').addEventListener('click', () => setRole('owner'));
+    document.getElementById('searchInput').addEventListener('input', e => { STATE.search = e.target.value; renderVenues(); });
+    document.getElementById('areaFilter').addEventListener('change', e => { STATE.area = e.target.value; renderVenues(); });
+    document.getElementById('skillFilter').addEventListener('change', e => { STATE.skillFilter = e.target.value; renderOpenMatches(); });
+    document.getElementById('ownerVenueSelect').addEventListener('change', e => { STATE.ownerVenueId = e.target.value; saveState(); renderOwnerSchedule(); });
+    document.getElementById('ownerDateSelect').addEventListener('change', e => { STATE.ownerDate = e.target.value; saveState(); renderOwnerSchedule(); });
+
+    document.querySelectorAll('.sport-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        STATE.sport = btn.dataset.sport;
+        document.querySelectorAll('.sport-chip').forEach(b => {
+          const active = b.dataset.sport === STATE.sport;
+          b.className = active ? 'sport-chip flex-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-900 text-white whitespace-nowrap' : 'sport-chip flex-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap';
+        });
+        renderVenues();
+      });
+    });
+
+    document.getElementById('authBtn').addEventListener('click', () => document.getElementById('authModal').classList.remove('hidden'));
+    document.getElementById('closeAuthModalBtn').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
+    document.getElementById('sendOtpBtn').addEventListener('click', () => {
+      STATE.user.phone = document.getElementById('otpPhoneInput').value.trim() || STATE.user.phone;
+      const role = document.getElementById('otpRoleSelect').value;
+      document.getElementById('authModal').classList.add('hidden');
+      setRole(role);
+      showToast(`Signed in via OTP as ${role === 'owner' ? 'Venue Staff' : 'Player'}.`);
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => { clearInterval(timerId); document.getElementById('bookingModal').classList.add('hidden'); });
+    document.getElementById('closeJoinModalBtn').addEventListener('click', () => document.getElementById('joinModal').classList.add('hidden'));
+    document.getElementById('closeOwnerModalBtn').addEventListener('click', () => document.getElementById('ownerModal').classList.add('hidden'));
+
+    document.getElementById('confirmWalkinBtn').addEventListener('click', () => {
+      const { venueId, time } = ownerTarget || {};
+      const v = STATE.venues.find(x => x.id === venueId);
+      const s = v && (v.schedule[STATE.ownerDate] || []).find(x => x.time === time);
+      const name = document.getElementById('walkinNameInput').value.trim() || 'Walk-In';
+      const phone = document.getElementById('walkinPhoneInput').value.trim();
+      if (s) { s.status = 'booked'; s.note = phone ? `${name} (${phone})` : name; }
+      saveState(); document.getElementById('ownerModal').classList.add('hidden'); renderOwnerSchedule(); showToast(`Walk-in blocked for ${STATE.ownerDate} at ${time}.`);
+    });
+    document.getElementById('confirmMaintBtn').addEventListener('click', () => {
+      const { venueId, time } = ownerTarget || {};
+      const v = STATE.venues.find(x => x.id === venueId);
+      const s = v && (v.schedule[STATE.ownerDate] || []).find(x => x.time === time);
+      if (s) { s.status = 'booked'; s.note = 'Maintenance'; }
+      saveState(); document.getElementById('ownerModal').classList.add('hidden'); renderOwnerSchedule(); showToast(`Maintenance block saved for ${time}.`);
+    });
+
+    document.getElementById('saveProfileBtn').addEventListener('click', () => {
+      STATE.user.name = document.getElementById('profileNameInput').value.trim() || STATE.user.name;
+      STATE.user.phone = document.getElementById('profilePhoneInput').value.trim() || STATE.user.phone;
+      STATE.user.cliq = document.getElementById('cliqAliasInput').value.trim() || STATE.user.cliq;
+      STATE.user.skill = document.getElementById('profileSkillSelect').value;
+      saveState(); syncProfileUI(); showToast('Account & CliQ alias saved!');
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      STATE = createInitialState(); syncProfileUI(); renderVenues(); renderOpenMatches(); showToast('Demo data reset to defaults.');
+    });
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      const isAr = STATE.lang === 'en';
+      STATE.lang = isAr ? 'ar' : 'en';
+      saveState();
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('langToggleBtn').textContent = isAr ? 'English' : 'عربي';
+      document.getElementById('brandTitle').textContent = isAr ? 'ملاعبنا' : 'Malaebna';
+      document.getElementById('brandSub').textContent = isAr ? 'منصة حجز الملاعب وتنظيم الفرق في الأردن' : 'Sports Field Booking & Matchmaking Platform';
+      document.getElementById('heroHeadline').textContent = isAr ? 'احجز ملعبك بثوانٍ. وأكمل فريقك بدقائق.' : 'Book a pitch in seconds. Fill your squad in minutes.';
+      document.getElementById('heroDesc').textContent = isAr ? 'تصفح المواعيد المباشرة، احجز الساعة لمدة 5 دقائق، وقسّم التكلفة عبر CliQ أو كاش بدون رسائل واتساب.' : 'Check live evening slots across Jordan, lock for 5 minutes, recruit backup players, and split fees via CliQ or cash.';
+      document.getElementById('venuesHeading').textContent = isAr ? 'المواعيد المباشرة:' : 'Live Availability:';
+    });
+
+    if (STATE.lang === 'ar') {
+      document.documentElement.dir = 'rtl';
+      document.getElementById('langToggleBtn').textContent = 'English';
+    }
+    setRole(STATE.role);
+    switchPortal(STATE.portal || 'app');
+    renderVenues();
+    renderOpenMatches();
+  </script>
+</body>
+</html>
