@@ -1,0 +1,264 @@
+// Initial Seed Data & Bilingual Venue/Match Metadata
+const STORAGE_KEY = 'malaebna_v2_state';
+const DATES = [
+  { id: 'Today', en: 'Today', ar: 'اليوم' },
+  { id: 'Tomorrow', en: 'Tomorrow', ar: 'غداً' },
+  { id: 'Fri', en: 'Fri', ar: 'الجمعة' },
+  { id: 'Sat', en: 'Sat', ar: 'السبت' }
+];
+
+function createInitialState() {
+  return {
+    lang: 'en',
+    role: 'player',
+    activeTab: 'explore',
+    selectedDate: 'Today',
+    sport: 'all',
+    area: 'all',
+    search: '',
+    skillFilter: 'all',
+    ownerVenueId: 'v1',
+    ownerDate: 'Today',
+    signedIn: false,
+    guestMode: false,
+    accountRole: 'guest',
+    user: {
+      name: 'Adel Jaara',
+      phone: '+962 79 000 0000',
+      cliq: 'ADEL962',
+      skill: 'Intermediate'
+    },
+    venues: [
+      {
+        id: 'v1',
+        name: { en: 'Sweileh 5s Turf', ar: 'ملعب صويلح الخماسي' },
+        area: { en: 'Sweileh', ar: 'صويلح' },
+        areaKey: 'Sweileh',
+        sport: 'Football',
+        price: 30,
+        rating: 4.8,
+        surface: { en: 'FIFA Pro Turf · Lights', ar: 'عشب معتمد · إنارة ليلية' },
+        img: 'assets/images/pitch_night.jpg',
+        schedule: {
+          Today: [
+            { time: '18:00', status: 'booked', note: 'Tariq Squad' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'waitlist', note: '2 waiting' },
+            { time: '21:00', status: 'open', note: '' },
+            { time: '22:00', status: 'booked', note: 'Walk-In (Phone)' }
+          ],
+          Tomorrow: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'booked', note: 'CS Dept Team' },
+            { time: '21:00', status: 'open', note: '' },
+            { time: '22:00', status: 'open', note: '' }
+          ],
+          Fri: [
+            { time: '18:00', status: 'booked', note: 'League Match' },
+            { time: '19:00', status: 'waitlist', note: '1 waiting' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'open', note: '' },
+            { time: '22:00', status: 'open', note: '' }
+          ],
+          Sat: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'Walk-In' },
+            { time: '22:00', status: 'open', note: '' }
+          ]
+        }
+      },
+      {
+        id: 'v2',
+        name: { en: 'Khalda Padel Arena', ar: 'أرينا خلدا للبادل' },
+        area: { en: 'Khalda', ar: 'خلدا' },
+        areaKey: 'Khalda',
+        sport: 'Padel',
+        price: 24,
+        rating: 4.9,
+        surface: { en: 'Indoor Panoramic Glass', ar: 'ملعب زجاجي مغطى' },
+        img: 'assets/images/padel_court.jpg',
+        schedule: {
+          Today: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'booked', note: 'Zaid & Omar' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'waitlist', note: '1 waiting' },
+            { time: '22:00', status: 'open', note: '' }
+          ],
+          Tomorrow: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'Monthly Pass' },
+            { time: '22:00', status: 'open', note: '' }
+          ],
+          Fri: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'booked', note: 'Walk-In' },
+            { time: '21:00', status: 'open', note: '' },
+            { time: '22:00', status: 'open', note: '' }
+          ],
+          Sat: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'booked', note: 'Tournament' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'open', note: '' },
+            { time: '22:00', status: 'open', note: '' }
+          ]
+        }
+      },
+      {
+        id: 'v3',
+        name: { en: 'University St. Stadium', ar: 'ملعب شارع الجامعة' },
+        area: { en: 'University St.', ar: 'شارع الجامعة' },
+        areaKey: 'University St.',
+        sport: 'Football',
+        price: 35,
+        rating: 4.7,
+        surface: { en: '7-a-Side Hybrid Pitch', ar: 'ملعب سباعي عشب هجين' },
+        img: 'assets/images/pitch_day.jpg',
+        schedule: {
+          Today: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'booked', note: 'Engineering 7s' },
+            { time: '21:00', status: 'open', note: '' },
+            { time: '22:00', status: 'open', note: '' }
+          ],
+          Tomorrow: [
+            { time: '18:00', status: 'booked', note: 'Walk-In' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'open', note: '' },
+            { time: '22:00', status: 'open', note: '' }
+          ],
+          Fri: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'Friends Cup' },
+            { time: '22:00', status: 'open', note: '' }
+          ],
+          Sat: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'open', note: '' },
+            { time: '22:00', status: 'open', note: '' }
+          ]
+        }
+      },
+      {
+        id: 'v4',
+        name: { en: 'Abdoun Hoops Court', ar: 'ملعب عبدون لكرة السلة' },
+        area: { en: 'Abdoun', ar: 'عبدون' },
+        areaKey: 'Abdoun',
+        sport: 'Basketball',
+        price: 20,
+        rating: 4.6,
+        surface: { en: 'Outdoor Acrylic Pro', ar: 'أرضية أكريليك احترافية' },
+        img: 'assets/images/basketball_court.jpg',
+        schedule: {
+          Today: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'Amman Ballers' },
+            { time: '22:00', status: 'open', note: '' }
+          ],
+          Tomorrow: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'open', note: '' },
+            { time: '22:00', status: 'open', note: '' }
+          ],
+          Fri: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'booked', note: '3v3 Night' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'open', note: '' },
+            { time: '22:00', status: 'open', note: '' }
+          ],
+          Sat: [
+            { time: '18:00', status: 'open', note: '' },
+            { time: '19:00', status: 'open', note: '' },
+            { time: '20:00', status: 'open', note: '' },
+            { time: '21:00', status: 'open', note: '' },
+            { time: '22:00', status: 'open', note: '' }
+          ]
+        }
+      }
+    ],
+    openMatches: [
+      {
+        id: 'om1',
+        venue: { en: 'Sweileh 5s Turf', ar: 'ملعب صويلح الخماسي' },
+        sport: 'Football',
+        skill: 'Intermediate',
+        time: { en: 'Today · 21:00', ar: 'اليوم · 21:00' },
+        distance: '1.8 km',
+        costPerPlayer: 3.0,
+        joined: 8,
+        total: 10,
+        neededPos: { en: '1 GK, 1 Defender', ar: 'حارس، مدافع' },
+        userJoined: false
+      },
+      {
+        id: 'om2',
+        venue: { en: 'Khalda Padel Arena', ar: 'أرينا خلدا للبادل' },
+        sport: 'Padel',
+        skill: 'Casual',
+        time: { en: 'Tomorrow · 19:00', ar: 'غداً · 19:00' },
+        distance: '2.4 km',
+        costPerPlayer: 6.0,
+        joined: 3,
+        total: 4,
+        neededPos: { en: 'Any Position', ar: 'أي مركز' },
+        userJoined: false
+      },
+      {
+        id: 'om3',
+        venue: { en: 'University St. Stadium', ar: 'ملعب شارع الجامعة' },
+        sport: 'Football',
+        skill: 'Competitive',
+        time: { en: 'Fri · 20:00', ar: 'الجمعة · 20:00' },
+        distance: '0.9 km',
+        costPerPlayer: 2.5,
+        joined: 11,
+        total: 14,
+        neededPos: { en: '2 Midfielders, 1 Striker', ar: 'لاعبا وسط، مهاجم' },
+        userJoined: false
+      }
+    ],
+    bookings: [
+      {
+        id: 'MALA-4821',
+        venueId: 'v1',
+        venue: { en: 'Sweileh 5s Turf', ar: 'ملعب صويلح الخماسي' },
+        date: 'Today',
+        time: '21:00',
+        totalPrice: 30,
+        openMatchmaking: true,
+        missingSpots: 2,
+        roster: [
+          { name: 'Adel Jaara (Captain)', pos: 'MID', status: 'Paid via CliQ' },
+          { name: 'Mohammad Jamal', pos: 'DEF', status: 'Paid via CliQ' },
+          { name: 'Mohammad Akram', pos: 'FWD', status: 'Cash Pledge' },
+          { name: 'Mohammad Nasser', pos: 'GK', status: 'Pending' }
+        ],
+        requests: [
+          { name: 'Zaid Al-Khatib', pos: 'DEF', rating: '96%' }
+        ],
+        chat: [
+          { sender: 'Adel', time: '18:10', text: 'Pitch 2 is confirmed! Please bring dark shirts.' }
+        ]
+      }
+    ],
+    activeBookingIdx: 0
+  };
+}
