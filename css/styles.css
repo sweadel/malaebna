@@ -169,8 +169,8 @@ button, input, select {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  padding: 7px 12px;
-  border-radius: 8px;
+  padding: 7px 13px;
+  border-radius: 0;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -352,8 +352,8 @@ button, input, select {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-muted);
-  padding: 6px 13px;
-  border-radius: 10px;
+  padding: 6px 15px;
+  border-radius: 999px;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -423,17 +423,25 @@ button, input, select {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.11);
+  border-color: #cbd5e1;
 }
 
 .venue-media {
   position: relative;
   height: 164px;
   background: #1e293b;
+  overflow: hidden;
 }
 
 .venue-media img {
@@ -441,6 +449,11 @@ button, input, select {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .venue-media img {
+  transform: scale(1.05);
 }
 
 .price-tag {
@@ -499,7 +512,7 @@ button, input, select {
 }
 
 .slot-btn {
-  border-radius: 9px;
+  border-radius: 0;
   padding: 8px 4px;
   font-size: 12px;
   font-weight: 700;
@@ -520,31 +533,31 @@ button, input, select {
 /* Primary / Secondary Buttons */
 .btn-primary {
   width: 100%;
-  min-height: 43px;
+  min-height: 44px;
   border: 0;
-  border-radius: 11px;
+  border-radius: 0;
   background: linear-gradient(135deg, #166534 0%, #14532d 100%);
   color: #fff;
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
-  padding: 9px 16px;
+  padding: 10px 18px;
   box-shadow: 0 2px 6px rgba(22, 101, 52, 0.22);
   transition: filter 0.15s, transform 0.12s, box-shadow 0.15s;
 }
 
-.btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 5px 14px rgba(22, 101, 52, 0.28); }
+.btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(22, 101, 52, 0.28); }
 .btn-primary:active { transform: scale(0.985); }
 .btn-primary:disabled { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); box-shadow: none; cursor: default; transform: none; filter: none; }
 
 .btn-staff {
   border: 0;
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--staff);
   color: #fff;
   font-size: 12.5px;
   font-weight: 700;
-  padding: 8px 13px;
+  padding: 9px 14px;
   cursor: pointer;
   min-height: 36px;
   transition: background 0.15s, transform 0.12s;
@@ -553,28 +566,29 @@ button, input, select {
 .btn-staff:hover { background: var(--staff-hover); transform: translateY(-1px); }
 
 .btn-soft {
-  border: 1px solid var(--border);
+  border: 0;
+  border-bottom: 2px solid transparent;
   background: var(--surface-muted);
   color: var(--text);
-  border-radius: 9px;
+  border-radius: 0;
   font-size: 12.5px;
   font-weight: 700;
-  padding: 8px 12px;
+  padding: 8px 14px;
   cursor: pointer;
   min-height: 36px;
-  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.btn-soft:hover { background: #e2e8f0; border-color: #cbd5e1; transform: translateY(-1px); }
+.btn-soft:hover { background: #e2e8f0; border-bottom-color: var(--primary); color: var(--primary); }
 
 .btn-danger-soft {
   border: 1px solid var(--danger-border);
   background: var(--danger-soft);
   color: var(--danger);
-  border-radius: 9px;
+  border-radius: 0;
   font-size: 12px;
   font-weight: 700;
-  padding: 7px 12px;
+  padding: 7px 14px;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, transform 0.12s;
 }

@@ -157,8 +157,11 @@
         <p id="profileError" class="error-msg hidden"></p>
 
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;">
-          <button id="saveProfileBtn" type="button" class="btn-primary" style="width:auto;padding:9px 20px;" data-i18n="saveAccountBtn">Save Account</button>
-          <button id="resetDemoBtn" type="button" class="btn-soft" data-i18n="resetDemoBtn">Reset Demo Data</button>
+          <button id="saveProfileBtn" type="button" class="btn-primary" style="width:auto;padding:10px 24px;" data-i18n="saveAccountBtn">Save Account</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button id="resetDemoBtn" type="button" class="btn-soft" data-i18n="resetDemoBtn">Reset Demo Data</button>
+            <button id="logoutBtn" type="button" class="btn-danger-soft" data-i18n="logoutBtn">Log Out</button>
+          </div>
         </div>
       </div>
     </section>
@@ -189,6 +192,7 @@
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <select id="ownerVenueSelect" class="select-field" style="width:auto;min-width:200px;"></select>
             <select id="ownerDateSelect" class="select-field" style="width:auto;min-width:120px;"></select>
+            <button id="staffLogoutBtn" type="button" class="btn-danger-soft" data-i18n="logoutBtn">Log Out</button>
           </div>
         </div>
         <div id="ownerScheduleGrid" class="table-wrap"></div>

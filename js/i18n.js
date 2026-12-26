@@ -157,6 +157,8 @@ const I18N = {
     toastProfileSaved: 'Account & CliQ alias saved!',
     toastDemoReset: 'Demo data reset to defaults.',
     toastSignedIn: 'Signed in as',
+    logoutBtn: 'Log Out',
+    toastLoggedOut: 'Logged out. You are now browsing as Guest.',
     toastGuestRestricted: 'Guest mode: Please sign in via OTP (1234) to book or manage matches.',
     toastStaffRestricted: 'Please sign in as Venue Staff to access the stadium dashboard.'
   },
@@ -317,6 +319,8 @@ const I18N = {
     toastProfileSaved: 'تم حفظ بيانات الحساب و CliQ!',
     toastDemoReset: 'تمت إعادة ضبط البيانات الافتراضية.',
     toastSignedIn: 'تم تسجيل الدخول بصفة',
+    logoutBtn: 'تسجيل الخروج',
+    toastLoggedOut: 'تم تسجيل الخروج. أنت تتصفح الآن كزائر.',
     toastGuestRestricted: 'وضع الزائر: يرجى تسجيل الدخول برمز التحقق (1234) للحجز أو إدارة المباريات.',
     toastStaffRestricted: 'يرجى تسجيل الدخول بصفة موظف ملعب للوصول للوحة الموظف.'
   }

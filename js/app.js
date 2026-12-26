@@ -931,6 +931,21 @@ document.getElementById('langToggleBtn').addEventListener('click', () => {
   applyLanguage();
 });
 
+function performLogout() {
+  STATE.signedIn = false;
+  STATE.guestMode = true;
+  STATE.accountRole = 'guest';
+  STATE.role = 'player';
+  STATE.activeTab = 'explore';
+  saveState();
+  document.getElementById('authBtn').textContent = t('signInOtp');
+  setRole('player');
+  showToast(t('toastLoggedOut'));
+}
+
+document.getElementById('logoutBtn').addEventListener('click', performLogout);
+document.getElementById('staffLogoutBtn').addEventListener('click', performLogout);
+
 // Init
 applyLanguage();
 setRole(STATE.role);
