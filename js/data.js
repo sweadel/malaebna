@@ -1,5 +1,5 @@
 // Initial Seed Data & Bilingual Venue/Match Metadata
-const STORAGE_KEY = 'malaebna_v3_state';
+const STORAGE_KEY = 'malaebna_v4_state';
 const DATES = [
   { id: 'Today', en: 'Today', ar: 'اليوم' },
   { id: 'Tomorrow', en: 'Tomorrow', ar: 'غداً' },
@@ -31,14 +31,14 @@ function createInitialState() {
     venues: [
       {
         id: 'v1',
-        name: { en: 'Sweileh 5s Turf', ar: 'ملعب صويلح الخماسي' },
-        area: { en: 'Sweileh', ar: 'صويلح' },
-        areaKey: 'Sweileh',
+        name: { en: '6 Yard Football', ar: 'ملاعب 6 يارد (6 Yard)' },
+        area: { en: 'Al-Madina Al-Munawwara St.', ar: 'شارع المدينة المنورة' },
+        areaKey: 'Al-Madina St.',
         sport: 'Football',
         price: 30,
         rating: 4.8,
-        surface: { en: 'FIFA Pro Turf · Lights', ar: 'عشب معتمد · إنارة ليلية' },
-        img: 'assets/images/pitch_night.jpg',
+        surface: { en: 'FIFA Certified Turf · 5v5 / 6v6', ar: 'عشب معتمد من فيفا · خماسي / سداسي' },
+        img: 'assets/images/six_yard_amman.jpg',
         schedule: {
           Today: [
             { time: '18:00', status: 'booked', note: 'Tariq Squad' },
@@ -72,14 +72,14 @@ function createInitialState() {
       },
       {
         id: 'v2',
-        name: { en: 'Khalda Padel Arena', ar: 'أرينا خلدا للبادل' },
-        area: { en: 'Khalda', ar: 'خلدا' },
-        areaKey: 'Khalda',
+        name: { en: 'Padel Arena Jo', ar: 'بادل أرينا الأردن (Padel Arena Jo)' },
+        area: { en: 'Amman · West', ar: 'عمّان الغربية' },
+        areaKey: 'West Amman',
         sport: 'Padel',
         price: 24,
         rating: 4.9,
-        surface: { en: 'Indoor Panoramic Glass', ar: 'ملعب زجاجي مغطى' },
-        img: 'assets/images/padel_court.jpg',
+        surface: { en: 'Panoramic Glass Courts', ar: 'ملاعب بادل زجاجية بانورامية' },
+        img: 'assets/images/padel_arena_jo.jpg',
         schedule: {
           Today: [
             { time: '18:00', status: 'open', note: '' },
@@ -113,14 +113,14 @@ function createInitialState() {
       },
       {
         id: 'v3',
-        name: { en: 'University St. Stadium', ar: 'ملعب شارع الجامعة' },
-        area: { en: 'University St.', ar: 'شارع الجامعة' },
-        areaKey: 'University St.',
+        name: { en: 'Trax Amman — Football', ar: 'تراكس عمّان — كرة قدم' },
+        area: { en: 'Trax Sports Hub', ar: 'مجمع تراكس الرياضي' },
+        areaKey: 'Trax',
         sport: 'Football',
         price: 35,
         rating: 4.7,
-        surface: { en: '7-a-Side Hybrid Pitch', ar: 'ملعب سباعي عشب هجين' },
-        img: 'assets/images/pitch_day.jpg',
+        surface: { en: '6-a-Side Turf Courts · Floodlit', ar: 'ملاعب سداسية معشبة · إنارة ليلية' },
+        img: 'assets/images/trax_football_amman.webp',
         schedule: {
           Today: [
             { time: '18:00', status: 'open', note: '' },
@@ -154,14 +154,14 @@ function createInitialState() {
       },
       {
         id: 'v4',
-        name: { en: 'Abdoun Hoops Court', ar: 'ملعب عبدون لكرة السلة' },
-        area: { en: 'Abdoun', ar: 'عبدون' },
-        areaKey: 'Abdoun',
+        name: { en: 'Trax Amman — Basketball', ar: 'تراكس عمّان — كرة سلة' },
+        area: { en: 'Trax Sports Hub', ar: 'مجمع تراكس الرياضي' },
+        areaKey: 'Trax',
         sport: 'Basketball',
         price: 20,
         rating: 4.6,
-        surface: { en: 'Outdoor Acrylic Pro', ar: 'أرضية أكريليك احترافية' },
-        img: 'assets/images/basketball_court.jpg',
+        surface: { en: 'Full & Half Court Booking', ar: 'ملعب كامل أو نصف ملعب' },
+        img: 'assets/images/trax_basketball_amman.webp',
         schedule: {
           Today: [
             { time: '18:00', status: 'open', note: '' },
@@ -197,7 +197,7 @@ function createInitialState() {
     openMatches: [
       {
         id: 'om1',
-        venue: { en: 'Sweileh 5s Turf', ar: 'ملعب صويلح الخماسي' },
+        venue: { en: '6 Yard Football', ar: 'ملاعب 6 يارد (6 Yard)' },
         sport: 'Football',
         skill: 'Intermediate',
         time: { en: 'Today · 21:00', ar: 'اليوم · 21:00' },
@@ -210,7 +210,7 @@ function createInitialState() {
       },
       {
         id: 'om2',
-        venue: { en: 'Khalda Padel Arena', ar: 'أرينا خلدا للبادل' },
+        venue: { en: 'Padel Arena Jo', ar: 'بادل أرينا الأردن (Padel Arena Jo)' },
         sport: 'Padel',
         skill: 'Casual',
         time: { en: 'Tomorrow · 19:00', ar: 'غداً · 19:00' },
@@ -223,7 +223,7 @@ function createInitialState() {
       },
       {
         id: 'om3',
-        venue: { en: 'University St. Stadium', ar: 'ملعب شارع الجامعة' },
+        venue: { en: 'Trax Amman — Football', ar: 'تراكس عمّان — كرة قدم' },
         sport: 'Football',
         skill: 'Competitive',
         time: { en: 'Fri · 20:00', ar: 'الجمعة · 20:00' },
@@ -239,7 +239,7 @@ function createInitialState() {
       {
         id: 'MALA-4821',
         venueId: 'v1',
-        venue: { en: 'Sweileh 5s Turf', ar: 'ملعب صويلح الخماسي' },
+        venue: { en: '6 Yard Football', ar: 'ملاعب 6 يارد (6 Yard)' },
         date: 'Today',
         time: '21:00',
         totalPrice: 30,

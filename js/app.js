@@ -84,10 +84,9 @@ function applyLanguage() {
 
   // Translate area filter options cleanly
   const areaMap = {
-    Khalda: { en: 'Khalda', ar: 'خلدا' },
-    Sweileh: { en: 'Sweileh', ar: 'صويلح' },
-    'University St.': { en: 'University St.', ar: 'شارع الجامعة' },
-    Abdoun: { en: 'Abdoun', ar: 'عبدون' }
+    'Al-Madina St.': { en: 'Al-Madina Al-Munawwara St.', ar: 'شارع المدينة المنورة' },
+    'West Amman': { en: 'West Amman', ar: 'عمّان الغربية' },
+    Trax: { en: 'Trax Sports Hub', ar: 'مجمع تراكس الرياضي' }
   };
   document.querySelectorAll('#areaFilter option[data-area]').forEach(opt => {
     const k = opt.dataset.area;

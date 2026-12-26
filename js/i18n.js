@@ -15,7 +15,7 @@ const I18N = {
 
     exploreTitle: 'Book a pitch in seconds',
     exploreSub: 'Live availability across Amman · 5-minute slot hold · CliQ & cash cost-splitting',
-    searchPlaceholder: 'Search pitch or area (Khalda, Sweileh, Abdoun)...',
+    searchPlaceholder: 'Search venue or area (6 Yard, Padel Arena, Trax)...',
     allAreas: 'All Areas (Amman)',
     sportAll: 'All',
     sportFootball: 'Football',
@@ -177,7 +177,7 @@ const I18N = {
 
     exploreTitle: 'احجز ملعبك خلال ثوانٍ',
     exploreSub: 'مواعيد مباشرة في عمّان · تثبيت 5 دقائق · تقسيم التكلفة عبر CliQ أو كاش',
-    searchPlaceholder: 'ابحث عن ملعب أو منطقة (خلدا، صويلح، عبدون)...',
+    searchPlaceholder: 'ابحث عن ملعب أو منطقة (6 يارد، بادل أرينا، تراكس)...',
     allAreas: 'كل المناطق (عمّان)',
     sportAll: 'الكل',
     sportFootball: 'كرة قدم',
