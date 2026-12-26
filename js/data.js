@@ -1,5 +1,5 @@
 // Initial Seed Data & Bilingual Venue/Match Metadata
-const STORAGE_KEY = 'malaebna_v2_state';
+const STORAGE_KEY = 'malaebna_v3_state';
 const DATES = [
   { id: 'Today', en: 'Today', ar: 'اليوم' },
   { id: 'Tomorrow', en: 'Tomorrow', ar: 'غداً' },
@@ -23,9 +23,9 @@ function createInitialState() {
     guestMode: false,
     accountRole: 'guest',
     user: {
-      name: 'Adel Jaara',
+      name: 'Tariq Al-Mansour',
       phone: '+962 79 000 0000',
-      cliq: 'ADEL962',
+      cliq: 'A1-A7',
       skill: 'Intermediate'
     },
     venues: [
@@ -246,16 +246,16 @@ function createInitialState() {
         openMatchmaking: true,
         missingSpots: 2,
         roster: [
-          { name: 'Adel Jaara (Captain)', pos: 'MID', status: 'Paid via CliQ' },
+          { name: 'Tariq Al-Mansour (Captain)', pos: 'MID', status: 'Paid via CliQ' },
           { name: 'Mohammad Jamal', pos: 'DEF', status: 'Paid via CliQ' },
-          { name: 'Mohammad Akram', pos: 'FWD', status: 'Cash Pledge' },
+          { name: 'Mohammad Akram', pos: 'FWD', status: 'Cash on Arrival' },
           { name: 'Mohammad Nasser', pos: 'GK', status: 'Pending' }
         ],
         requests: [
           { name: 'Zaid Al-Khatib', pos: 'DEF', rating: '96%' }
         ],
         chat: [
-          { sender: 'Adel', time: '18:10', text: 'Pitch 2 is confirmed! Please bring dark shirts.' }
+          { sender: 'Tariq', time: '18:10', text: 'Pitch 2 is confirmed! Please bring dark shirts.' }
         ]
       }
     ],

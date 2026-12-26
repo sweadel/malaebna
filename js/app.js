@@ -52,7 +52,7 @@ function skillLabel(skill) {
 
 function payLabel(status) {
   if (status === 'Paid via CliQ') return t('paidCliq');
-  if (status === 'Cash Pledge') return t('cashPledge');
+  if (status === 'Cash on Arrival' || status === 'Cash Pledge') return t('cashPledge');
   return t('pendingPay');
 }
 
@@ -300,7 +300,7 @@ window.startCheckout = function(venueId, time) {
         <label style="display:block;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">${t('paymentMethodLabel')}</label>
         <select id="payMethod" class="select-field">
           <option value="Paid via CliQ">${t('payCliqOpt')} (${STATE.user.cliq})</option>
-          <option value="Cash Pledge">${t('payCashOpt')}</option>
+          <option value="Cash on Arrival">${t('payCashOpt')}</option>
         </select>
       </div>
       <div style="display:flex;gap:8px;">
@@ -542,7 +542,7 @@ function renderMyLobby() {
           </form>
           <p id="addFriendError" class="error-msg hidden"></p>
           ${l.roster.map((p, pIdx) => {
-            const cls = p.status === 'Paid via CliQ' ? 'pill-cliq' : (p.status === 'Cash Pledge' ? 'pill-cash' : 'pill-pending');
+            const cls = p.status === 'Paid via CliQ' ? 'pill-cliq' : (p.status === 'Cash on Arrival' || p.status === 'Cash Pledge' ? 'pill-cash' : 'pill-pending');
             return `
               <div class="roster-item">
                 <div><strong>${p.name}</strong> <span style="font-size:11px;color:var(--text-muted);font-weight:700;">(${p.pos})</span></div>
@@ -648,7 +648,7 @@ window.approveRequest = function(rIdx) {
   const l = STATE.bookings[STATE.activeBookingIdx];
   const req = l.requests.splice(rIdx, 1)[0];
   if (req) {
-    l.roster.push({ name: req.name, pos: req.pos, status: 'Cash Pledge' });
+    l.roster.push({ name: req.name, pos: req.pos, status: 'Cash on Arrival' });
     l.missingSpots = Math.max(0, l.missingSpots - 1);
     saveState();
     renderMyLobby();
@@ -660,8 +660,9 @@ window.toggleOpenMatch = function() { const l = STATE.bookings[STATE.activeBooki
 window.stepSpots = function(delta) { const l = STATE.bookings[STATE.activeBookingIdx]; l.missingSpots = Math.max(0, Math.min(8, l.missingSpots + delta)); saveState(); renderMyLobby(); };
 window.cyclePayStatus = function(idx) {
   const l = STATE.bookings[STATE.activeBookingIdx];
-  const order = ['Pending', 'Cash Pledge', 'Paid via CliQ'];
-  l.roster[idx].status = order[(order.indexOf(l.roster[idx].status) + 1) % order.length];
+  const order = ['Pending', 'Cash on Arrival', 'Paid via CliQ'];
+  const cur = l.roster[idx].status === 'Cash Pledge' ? 'Cash on Arrival' : l.roster[idx].status;
+  l.roster[idx].status = order[(order.indexOf(cur) + 1) % order.length];
   saveState();
   renderMyLobby();
 };
