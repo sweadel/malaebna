@@ -79,7 +79,7 @@ function createInitialState() {
         price: 24,
         rating: 4.9,
         surface: { en: 'Panoramic Glass Courts', ar: 'ملاعب بادل زجاجية بانورامية' },
-        img: 'assets/images/padel_arena_jo.jpg',
+        img: 'assets/images/padel_arena_jo.webp',
         schedule: {
           Today: [
             { time: '18:00', status: 'open', note: '' },
