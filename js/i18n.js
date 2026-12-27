@@ -42,6 +42,9 @@ const I18N = {
     posFWD: 'FWD',
     posANY: 'ANY',
     cityAmman: 'Amman',
+    tagCaptain: 'Captain',
+    tagYou: 'You',
+    waitingSuffix: 'waiting',
 
     openMatchesTitle: 'Open Matches Near You',
     openMatchesSub: 'Need a game tonight? Claim an open spot in seconds with CliQ or cash.',
@@ -218,6 +221,9 @@ const I18N = {
     posFWD: 'مهاجم',
     posANY: 'أي مركز',
     cityAmman: 'عمّان',
+    tagCaptain: 'كابتن',
+    tagYou: 'أنت',
+    waitingSuffix: 'بالانتظار',
 
     openMatchesTitle: 'مباريات مفتوحة قريبة منك',
     openMatchesSub: 'تبحث عن مباراة الليلة؟ احجز مقعدك فوراً عبر CliQ أو الدفع كاش.',

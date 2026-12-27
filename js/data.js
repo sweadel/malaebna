@@ -1,5 +1,5 @@
 // Initial Seed Data & Bilingual Venue/Match Metadata
-const STORAGE_KEY = 'malaebna_v5_state';
+const STORAGE_KEY = 'malaebna_v6_state';
 const DATES = [
   { id: 'Today', en: 'Today', ar: 'اليوم' },
   { id: 'Tomorrow', en: 'Tomorrow', ar: 'غداً' },
@@ -23,7 +23,7 @@ function createInitialState() {
     guestMode: false,
     accountRole: 'guest',
     user: {
-      name: 'Tariq Al-Mansour',
+      name: 'Adel Jaara',
       phone: '+962 79 000 0000',
       cliq: 'A1-A7',
       skill: 'Intermediate'
@@ -44,21 +44,21 @@ function createInitialState() {
             { time: '18:00', status: 'booked', note: 'Tariq Squad' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'waitlist', note: '2 waiting' },
-            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Adel Jaara' },
             { time: '22:00', status: 'booked', note: 'Walk-In (Phone)' }
           ],
           Tomorrow: [
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'booked', note: 'CS Dept Team' },
-            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Adel Jaara' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Fri: [
             { time: '18:00', status: 'booked', note: 'League Match' },
             { time: '19:00', status: 'waitlist', note: '1 waiting' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Adel Jaara' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Sat: [
@@ -99,14 +99,14 @@ function createInitialState() {
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'booked', note: 'Walk-In' },
-            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Adel Jaara' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Sat: [
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'booked', note: 'Tournament' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Adel Jaara' },
             { time: '22:00', status: 'open', note: '' }
           ]
         }
@@ -126,14 +126,14 @@ function createInitialState() {
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'booked', note: 'Engineering 7s' },
-            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Adel Jaara' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Tomorrow: [
             { time: '18:00', status: 'booked', note: 'Walk-In' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Adel Jaara' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Fri: [
@@ -147,7 +147,7 @@ function createInitialState() {
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Adel Jaara' },
             { time: '22:00', status: 'open', note: '' }
           ]
         }
@@ -174,21 +174,21 @@ function createInitialState() {
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Adel Jaara' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Fri: [
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'booked', note: '3v3 Night' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Adel Jaara' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Sat: [
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Adel Jaara' },
             { time: '22:00', status: 'open', note: '' }
           ]
         }
@@ -256,7 +256,7 @@ function createInitialState() {
         openMatchmaking: true,
         missingSpots: 2,
         roster: [
-          { name: 'Tariq Al-Mansour (Captain)', pos: 'MID', status: 'Paid via CliQ' },
+          { name: 'Adel Jaara', roleTag: 'captain', pos: 'MID', status: 'Paid via CliQ' },
           { name: 'Mohammad Jamal', pos: 'DEF', status: 'Paid via CliQ' },
           { name: 'Mohammad Akram', pos: 'FWD', status: 'Cash on Arrival' },
           { name: 'Mohammad Nasser', pos: 'GK', status: 'Pending' }
@@ -265,7 +265,7 @@ function createInitialState() {
           { name: 'Zaid Al-Khatib', pos: 'DEF', rating: '96%' }
         ],
         chat: [
-          { sender: 'Tariq', time: '18:10', text: { en: 'Pitch 2 is confirmed! Please bring dark shirts.', ar: 'تم تأكيد الملعب رقم 2! يا ريت تجيبوا قمصان غامقة.' } }
+          { sender: 'Adel', time: '18:10', text: { en: 'Pitch 2 is confirmed! Please bring dark shirts.', ar: 'تم تأكيد الملعب رقم 2! يا ريت تجيبوا قمصان غامقة.' } }
         ]
       }
     ],

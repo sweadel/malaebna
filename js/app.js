@@ -496,7 +496,7 @@ window.confirmJoinMatch = function(matchId) {
       openMatchmaking: leftAfter > 0,
       missingSpots: leftAfter,
       roster: [
-        { name: `${STATE.user.name} (You)`, pos: 'ANY', status: payChoice }
+        { name: STATE.user.name, roleTag: 'you', pos: 'ANY', status: payChoice }
       ],
       requests: [],
       chat: [{ sender: STATE.user.name.split(' ')[0], time: 'Now', text: { en: 'Joined this open match!', ar: 'تم الانضمام لهذه المباراة المفتوحة!' } }]
@@ -568,7 +568,7 @@ function renderMyLobby() {
             <strong style="font-size:12.5px;color:var(--info);">${t('incomingRequests')}</strong>
             ${l.requests.map((r, rIdx) => `
               <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;">
-                <span><strong>${r.name}</strong> (${r.pos} · ${r.rating} ${t('reliableLabel')})</span>
+                <span><strong>${r.name}</strong> (${posLabel(r.pos)} · ${r.rating} ${t('reliableLabel')})</span>
                 <div style="display:flex;gap:6px;">
                   <button type="button" onclick="approveRequest(${rIdx})" class="btn-primary" style="width:auto;min-height:30px;padding:4px 10px;font-size:12px;">${t('approveBtn')}</button>
                   <button type="button" onclick="declineRequest(${rIdx})" class="btn-soft" style="min-height:30px;padding:4px 10px;font-size:12px;">${t('skipBtn')}</button>
@@ -588,9 +588,10 @@ function renderMyLobby() {
           <p id="addFriendError" class="error-msg hidden"></p>
           ${l.roster.map((p, pIdx) => {
             const cls = p.status === 'Paid via CliQ' ? 'pill-cliq' : (p.status === 'Cash on Arrival' || p.status === 'Cash Pledge' ? 'pill-cash' : 'pill-pending');
+            const tagTxt = p.roleTag === 'captain' ? ` (${t('tagCaptain')})` : (p.roleTag === 'you' ? ` (${t('tagYou')})` : '');
             return `
               <div class="roster-item">
-                <div><strong>${p.name}</strong> <span style="font-size:11px;color:var(--text-muted);font-weight:700;">(${posLabel(p.pos)})</span></div>
+                <div><strong>${p.name}${tagTxt}</strong> <span style="font-size:11px;color:var(--text-muted);font-weight:700;">(${posLabel(p.pos)})</span></div>
                 <button type="button" onclick="cyclePayStatus(${pIdx})" class="pill-badge ${cls}">${payLabel(p.status)}</button>
               </div>`;
           }).join('')}
@@ -741,10 +742,11 @@ function renderOwnerSchedule() {
         ${daySlots.map(s => {
           const stText = s.status === 'open' ? t('statusOPEN') : (s.status === 'waitlist' ? t('statusWAITLIST') : t('statusBOOKED'));
           const badgeCls = s.status === 'open' ? 'pill-cliq' : (s.status === 'waitlist' ? 'pill-pending' : 'pill-cash');
+          const noteTxt = s.note ? (STATE.lang === 'ar' ? s.note.replace('waiting', t('waitingSuffix')) : s.note) : '';
           return `
             <tr>
               <td class="mono" style="font-weight:800;">${s.time}</td>
-              <td><span class="pill-badge ${badgeCls}">${stText}${s.note ? ' · ' + s.note : ''}</span></td>
+              <td><span class="pill-badge ${badgeCls}">${stText}${noteTxt ? ' · ' + noteTxt : ''}</span></td>
               <td>
                 ${s.status === 'open'
                   ? `<button type="button" onclick="openOwnerModal('${v.id}','${s.time}')" class="btn-staff">${t('logWalkinBtn')}</button>`
