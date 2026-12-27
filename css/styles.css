@@ -271,7 +271,8 @@ button, input, select {
 
 .input-field, .select-field {
   width: 100%;
-  min-height: 42px;
+  min-height: 44px;
+  height: 44px;
   padding: 9px 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -280,6 +281,12 @@ button, input, select {
   font-size: 13.5px;
   outline: none;
   transition: border-color 0.15s;
+}
+
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
 }
 
 .input-field:focus, .select-field:focus {
@@ -679,7 +686,6 @@ button.pill-badge:hover { filter: brightness(0.95); border-color: currentColor; 
 .staff-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 500px;
   font-size: 13.5px;
 }
 
@@ -693,6 +699,26 @@ button.pill-badge:hover { filter: brightness(0.95); border-color: currentColor; 
   font-size: 12px;
   color: var(--text-muted);
   text-transform: uppercase;
+}
+
+@media (max-width: 639px) {
+  .staff-table thead { display: none; }
+  .staff-table, .staff-table tbody, .staff-table tr, .staff-table td { display: block; width: 100%; }
+  .staff-table tr {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    padding: 12px;
+    margin-bottom: 10px;
+    display: grid;
+    gap: 8px;
+  }
+  .staff-table td {
+    border: 0;
+    padding: 0;
+  }
+  .staff-table td button {
+    width: 100%;
+  }
 }
 
 /* Mobile Bottom Nav (Phase 2 Spec) */

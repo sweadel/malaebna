@@ -1,5 +1,5 @@
 // Initial Seed Data & Bilingual Venue/Match Metadata
-const STORAGE_KEY = 'malaebna_v4_state';
+const STORAGE_KEY = 'malaebna_v5_state';
 const DATES = [
   { id: 'Today', en: 'Today', ar: 'اليوم' },
   { id: 'Tomorrow', en: 'Tomorrow', ar: 'غداً' },
@@ -31,7 +31,7 @@ function createInitialState() {
     venues: [
       {
         id: 'v1',
-        name: { en: '6 Yard Football', ar: 'ملاعب 6 يارد (6 Yard)' },
+        name: { en: '6 Yard Football', ar: 'ملاعب 6 يارد' },
         area: { en: 'Al-Madina Al-Munawwara St.', ar: 'شارع المدينة المنورة' },
         areaKey: 'Al-Madina St.',
         sport: 'Football',
@@ -44,21 +44,21 @@ function createInitialState() {
             { time: '18:00', status: 'booked', note: 'Tariq Squad' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'waitlist', note: '2 waiting' },
-            { time: '21:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
             { time: '22:00', status: 'booked', note: 'Walk-In (Phone)' }
           ],
           Tomorrow: [
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'booked', note: 'CS Dept Team' },
-            { time: '21:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Fri: [
             { time: '18:00', status: 'booked', note: 'League Match' },
             { time: '19:00', status: 'waitlist', note: '1 waiting' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Sat: [
@@ -72,7 +72,7 @@ function createInitialState() {
       },
       {
         id: 'v2',
-        name: { en: 'Padel Arena Jo', ar: 'بادل أرينا الأردن (Padel Arena Jo)' },
+        name: { en: 'Padel Arena Jo', ar: 'بادل أرينا الأردن' },
         area: { en: 'Amman · West', ar: 'عمّان الغربية' },
         areaKey: 'West Amman',
         sport: 'Padel',
@@ -99,14 +99,14 @@ function createInitialState() {
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'booked', note: 'Walk-In' },
-            { time: '21:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Sat: [
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'booked', note: 'Tournament' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
             { time: '22:00', status: 'open', note: '' }
           ]
         }
@@ -126,14 +126,14 @@ function createInitialState() {
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'booked', note: 'Engineering 7s' },
-            { time: '21:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Tomorrow: [
             { time: '18:00', status: 'booked', note: 'Walk-In' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Fri: [
@@ -147,7 +147,7 @@ function createInitialState() {
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
             { time: '22:00', status: 'open', note: '' }
           ]
         }
@@ -174,21 +174,21 @@ function createInitialState() {
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Fri: [
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'booked', note: '3v3 Night' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
             { time: '22:00', status: 'open', note: '' }
           ],
           Sat: [
             { time: '18:00', status: 'open', note: '' },
             { time: '19:00', status: 'open', note: '' },
             { time: '20:00', status: 'open', note: '' },
-            { time: '21:00', status: 'open', note: '' },
+            { time: '21:00', status: 'booked', note: 'MALA-4821 · Tariq Al-Mansour' },
             { time: '22:00', status: 'open', note: '' }
           ]
         }
@@ -197,10 +197,13 @@ function createInitialState() {
     openMatches: [
       {
         id: 'om1',
-        venue: { en: '6 Yard Football', ar: 'ملاعب 6 يارد (6 Yard)' },
+        venueId: 'v1',
+        date: 'Tomorrow',
+        slotTime: '21:00',
+        venue: { en: '6 Yard Football', ar: 'ملاعب 6 يارد' },
         sport: 'Football',
         skill: 'Intermediate',
-        time: { en: 'Today · 21:00', ar: 'اليوم · 21:00' },
+        time: { en: 'Tomorrow · 21:00', ar: 'غداً · 21:00' },
         distance: '1.8 km',
         costPerPlayer: 3.0,
         joined: 8,
@@ -210,7 +213,10 @@ function createInitialState() {
       },
       {
         id: 'om2',
-        venue: { en: 'Padel Arena Jo', ar: 'بادل أرينا الأردن (Padel Arena Jo)' },
+        venueId: 'v2',
+        date: 'Tomorrow',
+        slotTime: '19:00',
+        venue: { en: 'Padel Arena Jo', ar: 'بادل أرينا الأردن' },
         sport: 'Padel',
         skill: 'Casual',
         time: { en: 'Tomorrow · 19:00', ar: 'غداً · 19:00' },
@@ -223,6 +229,9 @@ function createInitialState() {
       },
       {
         id: 'om3',
+        venueId: 'v3',
+        date: 'Fri',
+        slotTime: '20:00',
         venue: { en: 'Trax Amman — Football', ar: 'تراكس عمّان — كرة قدم' },
         sport: 'Football',
         skill: 'Competitive',
@@ -239,10 +248,11 @@ function createInitialState() {
       {
         id: 'MALA-4821',
         venueId: 'v1',
-        venue: { en: '6 Yard Football', ar: 'ملاعب 6 يارد (6 Yard)' },
+        venue: { en: '6 Yard Football', ar: 'ملاعب 6 يارد' },
         date: 'Today',
         time: '21:00',
         totalPrice: 30,
+        splitCount: 10,
         openMatchmaking: true,
         missingSpots: 2,
         roster: [
@@ -255,7 +265,7 @@ function createInitialState() {
           { name: 'Zaid Al-Khatib', pos: 'DEF', rating: '96%' }
         ],
         chat: [
-          { sender: 'Tariq', time: '18:10', text: 'Pitch 2 is confirmed! Please bring dark shirts.' }
+          { sender: 'Tariq', time: '18:10', text: { en: 'Pitch 2 is confirmed! Please bring dark shirts.', ar: 'تم تأكيد الملعب رقم 2! يا ريت تجيبوا قمصان غامقة.' } }
         ]
       }
     ],

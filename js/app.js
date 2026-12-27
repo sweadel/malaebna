@@ -56,6 +56,14 @@ function payLabel(status) {
   return t('pendingPay');
 }
 
+function posLabel(pos) {
+  if (pos === 'GK') return t('posGK');
+  if (pos === 'DEF') return t('posDEF');
+  if (pos === 'MID') return t('posMID');
+  if (pos === 'FWD') return t('posFWD');
+  return t('posANY');
+}
+
 function showToast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
@@ -312,7 +320,7 @@ window.startCheckout = function(venueId, time) {
   slider.addEventListener('input', () => {
     const n = parseInt(slider.value, 10) || 10;
     document.getElementById('splitCountLabel').textContent = `${n} ${t('playersUnit')}`;
-    document.getElementById('perPlayerFee').textContent = `${(v.price / n).toFixed(2)} JOD`;
+    document.getElementById('perPlayerFee').textContent = `${(v.price / n).toFixed(2)} ${t('currency')}`;
   });
 
   timerId = setInterval(() => {
@@ -337,10 +345,16 @@ window.confirmBooking = function(venueId, time) {
   clearInterval(timerId);
   const v = STATE.venues.find(x => x.id === venueId);
   const payStatus = document.getElementById('payMethod').value;
+  const splitCount = parseInt(document.getElementById('splitSlider')?.value || '10', 10) || 10;
   const slot = (v.schedule[STATE.selectedDate] || []).find(s => s.time === time);
-  if (slot) { slot.status = 'booked'; slot.note = `${STATE.user.name} (App)`; }
-
+  if (slot && slot.status === 'booked') {
+    showToast(t('toastSlotAlreadyBooked'));
+    openVenueModal(v.id);
+    return;
+  }
   const code = 'MALA-' + Math.floor(1000 + Math.random() * 9000);
+  if (slot) { slot.status = 'booked'; slot.note = `${code} · ${STATE.user.name}`; }
+
   STATE.bookings.unshift({
     id: code,
     venueId: v.id,
@@ -348,11 +362,12 @@ window.confirmBooking = function(venueId, time) {
     date: STATE.selectedDate,
     time,
     totalPrice: v.price,
+    splitCount,
     openMatchmaking: false,
-    missingSpots: 2,
+    missingSpots: Math.max(0, splitCount - 1),
     roster: [{ name: STATE.user.name, pos: 'MID', status: payStatus }],
     requests: [],
-    chat: [{ sender: STATE.user.name.split(' ')[0], time: 'Now', text: `${L(v.name)} · ${dateLabel(STATE.selectedDate)} ${time}` }]
+    chat: [{ sender: STATE.user.name.split(' ')[0], time: 'Now', text: { en: `${v.name.en} · ${STATE.selectedDate} ${time}`, ar: `${v.name.ar} · ${dateLabel(STATE.selectedDate)} ${time}` } }]
   });
   STATE.activeBookingIdx = 0;
   saveState();
@@ -369,7 +384,7 @@ window.confirmBooking = function(venueId, time) {
         </svg>
       </div>
       <h4 style="margin:0;font-size:17px;font-weight:800;color:var(--primary);">${t('bookingConfirmedTitle')} · ${code}</h4>
-      <p style="margin:0;font-size:13px;color:var(--text-muted);">${L(v.name)} · ${dateLabel(STATE.selectedDate)} · ${time} (${v.price} JOD)</p>
+      <p style="margin:0;font-size:13px;color:var(--text-muted);">${L(v.name)} · ${dateLabel(STATE.selectedDate)} · ${time} (${v.price} ${t('currency')})</p>
       <div style="display:flex;gap:8px;margin-top:4px;">
         <button type="button" onclick="copyInvite('${v.id}','${STATE.selectedDate}','${time}')" class="btn-soft" style="flex:1;">${t('copyWhatsappBtn')}</button>
         <button type="button" onclick="goToLobby()" class="btn-primary" style="flex:1;">${t('manageLobbyBtn')}</button>
@@ -424,7 +439,7 @@ function renderOpenMatches() {
             </div>
             <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
           </div>
-          <p style="margin:0;font-size:12.5px;color:var(--text-muted);"><strong>${t('neededLabel')}</strong> ${L(m.neededPos)}</p>
+          <p style="margin:0;font-size:12.5px;color:var(--text-muted);">${left > 0 ? `<strong>${t('neededLabel')}</strong> ${L(m.neededPos)}` : `<strong>${t('allSpotsFilled')}</strong>`}</p>
           <button type="button" onclick="openJoinModal('${m.id}')" ${m.userJoined || left === 0 ? 'disabled' : ''} class="btn-primary">
             ${m.userJoined ? t('joinedBtn') : t('claimSpotBtn')}
           </button>
@@ -460,9 +475,39 @@ window.confirmJoinMatch = function(matchId) {
   if (m && !m.userJoined) {
     m.joined = Math.min(m.total, m.joined + 1);
     m.userJoined = true;
+
+    const payChoice = document.getElementById('joinPayMethod')?.value === 'cash' ? 'Cash on Arrival' : 'Paid via CliQ';
+    const v = STATE.venues.find(x => x.id === m.venueId);
+    const leftAfter = Math.max(0, m.total - m.joined);
+    if (v && m.date && m.slotTime && leftAfter === 0) {
+      const slot = (v.schedule[m.date] || []).find(s => s.time === m.slotTime);
+      if (slot) { slot.status = 'booked'; slot.note = `${m.venue.en} (${t('matchFull')})`; }
+    }
+
+    const code = 'OPEN-' + Math.floor(1000 + Math.random() * 9000);
+    STATE.bookings.unshift({
+      id: code,
+      venueId: m.venueId || 'v1',
+      venue: m.venue,
+      date: m.date || 'Today',
+      time: m.slotTime || '20:00',
+      totalPrice: Math.round(m.costPerPlayer * m.total),
+      splitCount: m.total,
+      openMatchmaking: leftAfter > 0,
+      missingSpots: leftAfter,
+      roster: [
+        { name: `${STATE.user.name} (You)`, pos: 'ANY', status: payChoice }
+      ],
+      requests: [],
+      chat: [{ sender: STATE.user.name.split(' ')[0], time: 'Now', text: { en: 'Joined this open match!', ar: 'تم الانضمام لهذه المباراة المفتوحة!' } }]
+    });
+    STATE.activeBookingIdx = 0;
+
     saveState();
+    renderVenues();
     renderOpenMatches();
-    showToast(`${t('toastJoinedMatch')} ${L(m.venue)}`);
+    document.getElementById('myBadge').textContent = STATE.bookings.length;
+    showToast(t('toastJoinedAddedToBookings'));
   }
   document.getElementById('joinModal').classList.add('hidden');
 };
@@ -482,7 +527,8 @@ function renderMyLobby() {
 
   const idx = Math.min(STATE.activeBookingIdx, STATE.bookings.length - 1);
   const l = STATE.bookings[idx];
-  const share = (l.totalPrice / Math.max(1, l.roster.length)).toFixed(2);
+  const divisor = Math.max(l.roster.length, l.splitCount || 1);
+  const share = (l.totalPrice / divisor).toFixed(2);
 
   container.innerHTML = `
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
@@ -494,7 +540,7 @@ function renderMyLobby() {
           <div>
             <span class="pill-badge pill-cliq">${t('passLabel')} ${l.id}</span>
             <h3 style="margin:8px 0 2px;font-size:18px;font-weight:800;">${L(l.venue)}</h3>
-            <p style="margin:0;font-size:12.5px;color:var(--text-muted);">${dateLabel(l.date)} · ${l.time} · ${l.totalPrice} JOD (${share} ${t('perPlayer')})</p>
+            <p style="margin:0;font-size:12.5px;color:var(--text-muted);">${dateLabel(l.date)} · ${l.time} · ${l.totalPrice} ${t('currency')} (${share} ${t('perPlayer')} · ${divisor} ${t('plannedLabel')})</p>
           </div>
           <button type="button" onclick="cancelBooking(${idx})" class="btn-danger-soft">${t('cancelBookingBtn')}</button>
         </div>
@@ -544,7 +590,7 @@ function renderMyLobby() {
             const cls = p.status === 'Paid via CliQ' ? 'pill-cliq' : (p.status === 'Cash on Arrival' || p.status === 'Cash Pledge' ? 'pill-cash' : 'pill-pending');
             return `
               <div class="roster-item">
-                <div><strong>${p.name}</strong> <span style="font-size:11px;color:var(--text-muted);font-weight:700;">(${p.pos})</span></div>
+                <div><strong>${p.name}</strong> <span style="font-size:11px;color:var(--text-muted);font-weight:700;">(${posLabel(p.pos)})</span></div>
                 <button type="button" onclick="cyclePayStatus(${pIdx})" class="pill-badge ${cls}">${payLabel(p.status)}</button>
               </div>`;
           }).join('')}
@@ -565,9 +611,9 @@ function renderMyLobby() {
               <div style="background:var(--surface-muted);border:1px solid var(--border);border-radius:10px;padding:10px;">
                 <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:2px;">
                   <strong style="color:var(--primary);">${c.sender}</strong>
-                  <span style="color:var(--text-muted);">${c.time}</span>
+                  <span style="color:var(--text-muted);">${c.time === 'Now' ? t('timeNow') : c.time}</span>
                 </div>
-                <p style="margin:0;font-size:13.5px;">${c.text}</p>
+                <p style="margin:0;font-size:13.5px;">${L(c.text)}</p>
               </div>`).join('')}
           </div>
         </div>
@@ -626,6 +672,7 @@ function renderMyLobby() {
 
 window.selectBooking = function(i) { STATE.activeBookingIdx = i; saveState(); renderMyLobby(); };
 window.cancelBooking = function(i) {
+  if (!window.confirm(t('confirmCancelMsg'))) return;
   const b = STATE.bookings[i];
   const v = STATE.venues.find(x => x.id === b.venueId);
   if (v && v.schedule[b.date]) {
@@ -679,7 +726,7 @@ function renderOwnerSchedule() {
   const paidCount = daySlots.filter(s => s.status === 'booked' && s.note !== 'Maintenance').length;
 
   document.getElementById('kpiOccupancy').textContent = Math.round((bookedCount / daySlots.length) * 100) + '%';
-  document.getElementById('kpiRevenue').textContent = (paidCount * v.price) + ' JOD';
+  document.getElementById('kpiRevenue').textContent = `${paidCount * v.price} ${t('currency')}`;
 
   document.getElementById('ownerScheduleGrid').innerHTML = `
     <table class="staff-table">
@@ -721,6 +768,7 @@ window.openOwnerModal = function(venueId, time) {
 };
 
 window.releaseSlot = function(venueId, time) {
+  if (!window.confirm(t('confirmReleaseMsg'))) return;
   const v = STATE.venues.find(x => x.id === venueId);
   const s = (v.schedule[STATE.ownerDate] || []).find(x => x.time === time);
   if (s) { s.status = 'open'; s.note = ''; }
@@ -731,7 +779,7 @@ window.releaseSlot = function(venueId, time) {
 
 function syncProfileUI() {
   document.getElementById('profileDisplayName').textContent = STATE.user.name;
-  document.getElementById('profileDisplayPhone').textContent = `${STATE.user.phone} · Amman`;
+  document.getElementById('profileDisplayPhone').innerHTML = `<span class="ltr-num">${STATE.user.phone}</span> · ${t('cityAmman')}`;
   const parts = STATE.user.name.trim().split(' ');
   document.getElementById('profileAvatar').textContent = (parts[0]?.[0] || 'U') + (parts[1]?.[0] || '');
   document.getElementById('profileNameInput').value = STATE.user.name;
