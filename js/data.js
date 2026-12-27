@@ -1,5 +1,5 @@
 // Initial Seed Data & Bilingual Venue/Match Metadata
-const STORAGE_KEY = 'malaebna_v6_state';
+const STORAGE_KEY = 'malaebna_v7_state';
 const DATES = [
   { id: 'Today', en: 'Today', ar: 'اليوم' },
   { id: 'Tomorrow', en: 'Tomorrow', ar: 'غداً' },
@@ -24,7 +24,9 @@ function createInitialState() {
     accountRole: 'guest',
     user: {
       name: 'Adel Jaara',
-      phone: '+962 79 000 0000',
+      countryCode: '+962',
+      localPhone: '790000000',
+      phone: '+962790000000',
       cliq: 'A1-A7',
       skill: 'Intermediate'
     },

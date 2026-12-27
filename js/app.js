@@ -781,14 +781,24 @@ window.releaseSlot = function(venueId, time) {
 
 function syncProfileUI() {
   document.getElementById('profileDisplayName').textContent = STATE.user.name;
-  document.getElementById('profileDisplayPhone').innerHTML = `<span class="ltr-num">${STATE.user.phone}</span> · ${t('cityAmman')}`;
+  const fullPhone = `${STATE.user.countryCode || '+962'}${(STATE.user.localPhone || '790000000').replace(/\D/g, '')}`;
+  STATE.user.phone = fullPhone;
+  document.getElementById('profileDisplayPhone').innerHTML = `<span class="ltr-num">${fullPhone}</span> · ${t('cityAmman')}`;
   const parts = STATE.user.name.trim().split(' ');
   document.getElementById('profileAvatar').textContent = (parts[0]?.[0] || 'U') + (parts[1]?.[0] || '');
   document.getElementById('profileNameInput').value = STATE.user.name;
-  document.getElementById('profilePhoneInput').value = STATE.user.phone;
+  document.getElementById('profileCountryCode').value = STATE.user.countryCode || '+962';
+  document.getElementById('profilePhoneInput').value = (STATE.user.localPhone || '790000000').replace(/\D/g, '');
   document.getElementById('cliqAliasInput').value = STATE.user.cliq;
   document.getElementById('profileSkillSelect').value = STATE.user.skill;
 }
+
+// Keep phone inputs digits-only (no spaces/dashes)
+['otpPhoneInput', 'profilePhoneInput'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => {
+    e.target.value = e.target.value.replace(/\D/g, '');
+  });
+});
 
 // Event Listeners
 document.querySelectorAll('#desktopNav .nav-btn, #bottomNav .bottom-nav-btn').forEach(btn => {
@@ -814,6 +824,8 @@ document.querySelectorAll('#sportChips .chip-btn').forEach(btn => {
 
 function openAuthModal(presetRole) {
   document.getElementById('otpPhoneInput').classList.remove('input-error');
+  document.getElementById('otpCountryCode').value = STATE.user.countryCode || '+962';
+  document.getElementById('otpPhoneInput').value = (STATE.user.localPhone || '790000000').replace(/\D/g, '');
   document.getElementById('otpError').classList.add('hidden');
   document.getElementById('otpCodeError').classList.add('hidden');
   document.getElementById('otpCodeInput').classList.remove('input-error');
@@ -842,7 +854,8 @@ document.getElementById('sendOtpBtn').addEventListener('click', () => {
   const inp = document.getElementById('otpPhoneInput');
   const err = document.getElementById('otpError');
   const digits = inp.value.replace(/\D/g, '');
-  if (!inp.value.trim() || digits.length < 9) {
+  inp.value = digits;
+  if (!digits || digits.length < 7) {
     inp.classList.add('input-error');
     err.textContent = t('errInvalidPhone');
     err.classList.remove('hidden');
@@ -871,13 +884,18 @@ document.getElementById('verifyOtpBtn').addEventListener('click', () => {
   }
   codeInp.classList.remove('input-error');
   codeErr.classList.add('hidden');
-  STATE.user.phone = document.getElementById('otpPhoneInput').value.trim();
+  const code = document.getElementById('otpCountryCode').value || '+962';
+  const localDigits = document.getElementById('otpPhoneInput').value.replace(/\D/g, '');
+  STATE.user.countryCode = code;
+  STATE.user.localPhone = localDigits;
+  STATE.user.phone = `${code}${localDigits}`;
   STATE.signedIn = true;
   STATE.guestMode = false;
   const role = document.getElementById('otpRoleSelect').value;
   STATE.accountRole = role;
   document.getElementById('authModal').classList.add('hidden');
   document.getElementById('authBtn').textContent = t('signedIn');
+  syncProfileUI();
   setRole(role);
   showToast(`${t('toastSignedIn')} ${role === 'owner' ? t('roleStaff') : t('rolePlayer')}`);
 });
@@ -953,7 +971,11 @@ document.getElementById('saveProfileBtn').addEventListener('click', () => {
   cliqInp.classList.remove('input-error');
   err.classList.add('hidden');
   STATE.user.name = nameInp.value.trim();
-  STATE.user.phone = document.getElementById('profilePhoneInput').value.trim() || STATE.user.phone;
+  const pCode = document.getElementById('profileCountryCode').value || '+962';
+  const pDigits = document.getElementById('profilePhoneInput').value.replace(/\D/g, '') || STATE.user.localPhone || '790000000';
+  STATE.user.countryCode = pCode;
+  STATE.user.localPhone = pDigits;
+  STATE.user.phone = `${pCode}${pDigits}`;
   STATE.user.cliq = cliqInp.value.trim();
   STATE.user.skill = document.getElementById('profileSkillSelect').value;
   saveState();

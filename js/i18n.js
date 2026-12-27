@@ -115,7 +115,7 @@ const I18N = {
     statusBOOKED: 'BOOKED',
 
     authTitle: 'Sign In via Phone OTP',
-    mobileJordan: 'Mobile Number (Jordan)',
+    mobileJordan: 'Mobile Number',
     accountRole: 'Account Role',
     rolePlayerOpt: 'Player / Team Captain',
     roleOwnerOpt: 'Venue Owner / Receptionist',
@@ -294,7 +294,7 @@ const I18N = {
     statusBOOKED: 'محجوز',
 
     authTitle: 'تسجيل الدخول برمز التحقق',
-    mobileJordan: 'رقم الموبايل (الأردن)',
+    mobileJordan: 'رقم الموبايل',
     accountRole: 'نوع الحساب',
     rolePlayerOpt: 'لاعب / كابتن فريق',
     roleOwnerOpt: 'موظف / مالك ملعب',
